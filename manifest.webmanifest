@@ -1,0 +1,20 @@
+{
+  "name": "Vienne 2026 — Carnet de voyage",
+  "short_name": "Vienne 2026",
+  "description": "Compagnon de voyage mobile hors-ligne pour Vienne (19–23 décembre 2026) : réservations, programme, carte et infos pratiques.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#8C1D2F",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
