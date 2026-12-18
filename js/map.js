@@ -421,7 +421,7 @@ export class ViennaMapController {
    */
   constructor(
     containerEl,
-    { places = {}, days = [], cafes = [], onSelectPlace, appleMapsUrl, googleMapsUrl } = {}
+    { places = {}, days = [], cafes = [], onSelectPlace, appleMapsUrl, googleMapsUrl, routeUrl } = {}
   ) {
     this.containerEl = containerEl;
     this.rawPlaces = places;
@@ -440,6 +440,8 @@ export class ViennaMapController {
         ? googleMapsUrl
         : (place) =>
             `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}&travelmode=transit`;
+
+    this.routeUrl = typeof routeUrl === 'function' ? routeUrl : this.appleMapsUrl;
 
     this.map = null;
     this.tileLayer = null;
@@ -716,16 +718,14 @@ export class ViennaMapController {
       ? `<p class="vm-popup-meta">${escapeHtml(metaParts.slice(0, 2).join(' · '))}</p>`
       : '';
 
-    const appleHref = escapeHtml(this.appleMapsUrl(place, 'transit'));
-    const googleHref = escapeHtml(this.googleMapsUrl(place, 'transit'));
+    const routeHref = escapeHtml(this.routeUrl(place, 'transit'));
 
     return `
       <div class="vm-popup-body">
         <p class="vm-popup-title">${escapeHtml(title)}</p>
         ${metaHtml}
         <div class="vm-popup-actions">
-          <a class="vm-popup-link vm-popup-link--apple" href="${appleHref}" target="_blank" rel="noopener">Apple Plans</a>
-          <a class="vm-popup-link vm-popup-link--google" href="${googleHref}" target="_blank" rel="noopener">Google Maps</a>
+          <a class="vm-popup-link vm-popup-link--apple" href="${routeHref}" target="_blank" rel="noopener">Itinéraire</a>
         </div>
       </div>
     `;
@@ -743,7 +743,7 @@ export class ViennaMapController {
 
     marker._vmBaseZIndex = baseZIndex;
 
-    marker.bindPopup(this._buildPopupContent(place), {
+    marker.bindPopup(() => this._buildPopupContent(place), {
       className: 'vm-popup',
       maxWidth: 260,
       closeButton: true,

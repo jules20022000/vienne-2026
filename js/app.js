@@ -18,11 +18,14 @@ const STORAGE_KEYS = {
   checklist: 'vienne2026_checklist',
   activeTab: 'vienne2026_tab',
   activeDay: 'vienne2026_day',
+  routeApp: 'vienne2026_route_app',
 };
 
 const state = {
   activeTab: 'overview',
-  activeDayId: 'sun-20',
+  activeDayId: 'sat-19',
+  autoDayId: null, // jour sélectionné automatiquement (aujourd'hui)
+  routeApp: 'apple', // 'apple' | 'google'
   activeMapFilter: 'all',
   activeCafeFilter: 'all',
   checklist: {},
@@ -44,6 +47,7 @@ const ICONS = {
   chevronRight: `<svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
   alert: `<svg class="inline-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
   taxi: `<svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><path d="M9 4h6v3H9z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/><path d="M6 17v2M18 17v2"/></svg>`,
+  route: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>`,
   close: `<svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
 };
 
@@ -292,24 +296,148 @@ function findMatchingDayForPlace(place) {
   return null;
 }
 
-function renderPlaceActionButtons(place, mode = 'transit') {
-  if (!place || typeof place.lat !== 'number' || typeof place.lng !== 'number') {
-    return '';
+/* ---------------- Itinéraire : une seule appli préférée ---------------- */
+
+function getDefaultRouteApp() {
+  return /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'apple' : 'google';
+}
+
+function loadRouteAppPreference() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(STORAGE_KEYS.routeApp);
+  } catch {
+    // ignore
   }
-  const appleHref = escapeHtml(appleMapsUrl(place, mode));
-  const googleHref = escapeHtml(googleMapsUrl(place, mode));
+  state.routeApp = saved === 'apple' || saved === 'google' ? saved : getDefaultRouteApp();
+}
+
+function routeUrl(place, mode = 'transit') {
+  return state.routeApp === 'google' ? googleMapsUrl(place, mode) : appleMapsUrl(place, mode);
+}
+
+function hasCoords(place) {
+  return Boolean(place) && typeof place.lat === 'number' && typeof place.lng === 'number';
+}
+
+function renderPlaceActionButtons(place, mode = 'transit') {
+  if (!hasCoords(place)) return '';
   const placeId = escapeHtml(place.id);
   return `
-    <div class="action-row">
-      <a class="btn btn--sm btn--apple" href="${appleHref}" target="_blank" rel="noopener">Apple Plans</a>
-      <a class="btn btn--sm btn--google" href="${googleHref}" target="_blank" rel="noopener">Google Maps</a>
-      <button type="button" class="btn btn--sm btn--map" data-focus-place="${placeId}">Carte</button>
+    <div class="action-row action-row--route">
+      <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, mode))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
+      <button type="button" class="btn btn--sm btn--map" data-focus-place="${placeId}">Voir sur la carte</button>
     </div>
   `;
 }
 
+/* ---------------- Horloge du voyage (heure de Vienne) ---------------- */
+
+const TRIP_YEAR = 2026;
+const TRIP_MONTH = 12;
+
+/** Heure actuelle. Pour tester : ajouter ?now=2026-12-21T12:30 à l'URL (heure de Vienne). */
+function getNow() {
+  const override = new URLSearchParams(window.location.search).get('now');
+  if (override) {
+    const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(override);
+    const date = new Date(hasZone ? override : `${override}+01:00`);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+  return new Date();
+}
+
+function getViennaClock(date = getNow()) {
+  const parts = {};
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Vienna',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+    .formatToParts(date)
+    .forEach((p) => {
+      parts[p.type] = p.value;
+    });
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month),
+    day: Number(parts.day),
+    minutes: Number(parts.hour) * 60 + Number(parts.minute),
+  };
+}
+
+function dayOfMonth(day) {
+  return Number(String(day.id).split('-')[1]);
+}
+
+function getTodayDay(clock = getViennaClock()) {
+  if (clock.year !== TRIP_YEAR || clock.month !== TRIP_MONTH) return null;
+  return DAYS.find((d) => dayOfMonth(d) === clock.day) || null;
+}
+
+function parseClockTime(value) {
+  const match = /^(\d{1,2})h(\d{2})/.exec(String(value || ''));
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
+
+/** Toutes les étapes du séjour à plat, avec début / fin en minutes « absolues » (jour × 1440 + minutes). */
+function getTimeline() {
+  const items = [];
+  for (const day of DAYS) {
+    const base = dayOfMonth(day) * 1440;
+    day.steps.forEach((step, index) => {
+      const start = parseClockTime(step.time);
+      if (start === null) return;
+      const nextStart = parseClockTime(day.steps[index + 1]?.time);
+      const end = parseClockTime(step.endTime) ?? nextStart ?? start + 60;
+      items.push({ day, step, index, start: base + start, end: base + Math.max(end, start + 1) });
+    });
+  }
+  return items;
+}
+
+function getNowAndNext(date = getNow()) {
+  const clock = getViennaClock(date);
+  let abs;
+  if (clock.year < TRIP_YEAR || (clock.year === TRIP_YEAR && clock.month < TRIP_MONTH)) abs = -Infinity;
+  else if (clock.year > TRIP_YEAR || clock.month > TRIP_MONTH) abs = Infinity;
+  else abs = clock.day * 1440 + clock.minutes;
+
+  const timeline = getTimeline();
+  const ongoing = timeline.filter((item) => item.start <= abs && abs < item.end);
+  const current = ongoing[ongoing.length - 1] || null; // la plus récente si chevauchement
+  const next = timeline.find((item) => item.start > abs) || null;
+  return { abs, clock, current, next };
+}
+
+function getStepTransit(step, index) {
+  const place = getPlaceForId(step.placeId);
+  return step.transitNote || (index > 0 ? place?.transitFromPrev : '') || '';
+}
+
+function formatDelay(minutes) {
+  if (minutes < 60) return `dans ${minutes} min`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m ? `dans ${h} h ${String(m).padStart(2, '0')}` : `dans ${h} h`;
+}
+
+function formatWhen(item, nowAbs) {
+  const time = item.step.time;
+  if (!Number.isFinite(nowAbs)) return `${item.day.label} · ${time}`;
+  const todayIndex = Math.floor(nowAbs / 1440);
+  const itemIndex = Math.floor(item.start / 1440);
+  if (itemIndex === todayIndex) return `${time} · ${formatDelay(item.start - nowAbs)}`;
+  if (itemIndex === todayIndex + 1) return `Demain · ${time}`;
+  return `${item.day.label} · ${time}`;
+}
+
 function getTripCountdownBanner() {
-  const now = new Date();
+  const now = getNow();
   const tripStart = new Date('2026-12-19T00:00:00+01:00');
   const tripEnd = new Date('2026-12-23T23:59:59+01:00');
 
@@ -330,6 +458,56 @@ function getTripCountdownBanner() {
 }
 
 /* ---------------- Render: Overview ---------------- */
+
+function renderNowCard() {
+  const { abs, current, next } = getNowAndNext();
+  const focus = next || current;
+  if (!focus) return '';
+
+  const focusPlace = getPlaceForId(focus.step.placeId);
+  const transit = next ? getStepTransit(next.step, next.index) : '';
+  const isOutboundFlight = focus.step.id === 'sat-flight';
+  const showRoute = Boolean(next) && Number.isFinite(abs) && !isOutboundFlight && hasCoords(focusPlace);
+
+  const currentBlock = current
+    ? `
+      <div class="now-block now-block--current">
+        <span class="now-label now-label--live"><span class="now-dot" aria-hidden="true"></span>En ce moment · ${escapeHtml(current.step.time)}${current.step.endTime ? ` – ${escapeHtml(current.step.endTime)}` : ''}</span>
+        <p class="now-title">${escapeHtml(current.step.title)}</p>
+      </div>
+    `
+    : '';
+
+  const nextBlock = next
+    ? `
+      <div class="now-block">
+        <span class="now-label">${current ? 'Ensuite' : 'Prochaine étape'} · ${escapeHtml(formatWhen(next, abs))}</span>
+        <p class="now-title now-title--big">${escapeHtml(next.step.title)}</p>
+        ${transit ? `<p class="now-transit">${ICONS.train}<span>${escapeHtml(transit)}</span></p>` : ''}
+      </div>
+    `
+    : '';
+
+  return `
+    <section class="now-card" aria-label="Maintenant et prochaine étape">
+      ${currentBlock}
+      ${nextBlock}
+      <div class="now-actions">
+        ${showRoute ? `<a class="btn btn--primary" href="${escapeHtml(routeUrl(focusPlace))}" target="_blank" rel="noopener">${ICONS.route}<span>Y aller</span></a>` : ''}
+        <button type="button" class="btn btn--secondary" data-jump-step-day="${escapeHtml(focus.day.id)}" data-jump-step-id="${escapeHtml(focus.step.id)}">Voir dans le programme</button>
+      </div>
+    </section>
+  `;
+}
+
+function updateNowCard() {
+  const slot = document.getElementById('now-card-slot');
+  if (slot) slot.innerHTML = renderNowCard();
+}
+
+function isStandaloneApp() {
+  return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
 
 function renderReservationCard(res) {
   const place = getPlaceForId(res.placeId);
@@ -380,7 +558,12 @@ function renderOverview() {
   const confirmedRes = RESERVATIONS.filter((r) => r.status === 'confirmed');
   const otherRes = RESERVATIONS.filter((r) => r.status !== 'confirmed');
 
+  const programmeDayId = (getTodayDay() || DAYS[0]).id;
+  const showInstall = !isStandaloneApp();
+
   container.innerHTML = `
+    <div id="now-card-slot">${renderNowCard()}</div>
+
     <div class="hero-card" id="heading-overview">
       <div class="hero-eyebrow">${ICONS.star}<span>${escapeHtml(getTripCountdownBanner())}</span></div>
       <h2 class="hero-heading">${escapeHtml(TRIP_META.title)}</h2>
@@ -393,9 +576,9 @@ function renderOverview() {
         <span class="hero-pill">${ICONS.plane}<span>OS 156 / OS 151</span></span>
         <span class="hero-pill">${ICONS.train}<span>Pass 7j WienMobil 25,20 €</span></span>
       </div>
-      <div class="hero-actions">
-        <button type="button" class="btn btn--gold" id="btn-open-install">${ICONS.download}<span>Installer iPhone</span></button>
-        <button type="button" class="btn btn--gold" data-jump-tab="itinerary" data-jump-day="sun-20">${ICONS.calendar}<span>Programme</span></button>
+      <div class="hero-actions ${showInstall ? '' : 'hero-actions--single'}">
+        ${showInstall ? `<button type="button" class="btn btn--gold" id="btn-open-install">${ICONS.download}<span>Installer iPhone</span></button>` : ''}
+        <button type="button" class="btn btn--gold" data-jump-tab="itinerary" data-jump-day="${escapeHtml(programmeDayId)}">${ICONS.calendar}<span>Programme</span></button>
       </div>
     </div>
 
@@ -593,18 +776,21 @@ function renderItinerary() {
 
   const activeDay = DAYS.find((d) => d.id === state.activeDayId) || DAYS[0];
   const dayOptions = QUICK_OPTIONS.filter((opt) => opt.dayId === activeDay.id);
+  const todayId = getTodayDay()?.id || null;
 
   container.innerHTML = `
     <h2 id="heading-itinerary" class="visually-hidden">Programme jour par jour</h2>
     <div class="day-pills-bar" role="tablist" aria-label="Choisir un jour">
       ${DAYS.map((day) => {
         const isActive = day.id === activeDay.id;
+        const isToday = day.id === todayId;
         return `
           <button
             type="button"
-            class="day-pill ${isActive ? 'is-active' : ''}"
+            class="day-pill ${isActive ? 'is-active' : ''} ${isToday ? 'is-today' : ''}"
             role="tab"
             aria-selected="${isActive}"
+            ${isToday ? `aria-label="${escapeHtml(day.shortLabel)} (aujourd’hui)"` : ''}
             data-day-pill="${escapeHtml(day.id)}">
             ${escapeHtml(day.shortLabel)}
           </button>
@@ -689,6 +875,18 @@ function renderItinerary() {
         : ''
     }
   `;
+
+  applyStepHighlights();
+}
+
+/** Marque l'étape en cours et la suivante dans le programme affiché (sans re-rendu). */
+function applyStepHighlights() {
+  const { current, next } = getNowAndNext();
+  document.querySelectorAll('.step-card.is-now, .step-card.is-next').forEach((el) => {
+    el.classList.remove('is-now', 'is-next');
+  });
+  if (current) document.getElementById(`step-${current.step.id}`)?.classList.add('is-now');
+  if (next) document.getElementById(`step-${next.step.id}`)?.classList.add('is-next');
 }
 
 /* ---------------- Render: Info / Pratique ---------------- */
@@ -841,6 +1039,17 @@ function renderInfo() {
       </div>
     </article>
 
+    <article class="card route-pref-card">
+      <div>
+        <h3 class="wallet-title">Boutons « Itinéraire »</h3>
+        <p class="wallet-sub">Appli ouverte pour aller d’un lieu à l’autre</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Appli d’itinéraire">
+        <button type="button" class="segmented-btn ${state.routeApp === 'apple' ? 'is-active' : ''}" data-route-app="apple" aria-pressed="${state.routeApp === 'apple'}">Apple Plans</button>
+        <button type="button" class="segmented-btn ${state.routeApp === 'google' ? 'is-active' : ''}" data-route-app="google" aria-pressed="${state.routeApp === 'google'}">Google Maps</button>
+      </div>
+    </article>
+
     <div class="section-head">
       <h2 class="section-title">Vols &amp; Transferts aéroport</h2>
     </div>
@@ -964,6 +1173,7 @@ function ensureMapInitialized() {
     onSelectPlace: (place) => showMapPlaceSheet(place),
     appleMapsUrl,
     googleMapsUrl,
+    routeUrl: (place, mode) => routeUrl(place, mode),
   });
   state.mapController.init();
   state.mapController.setTheme(getEffectiveIsDark());
@@ -999,9 +1209,8 @@ function showMapPlaceSheet(place) {
       </div>
       <button type="button" class="sheet-close" id="btn-close-sheet" aria-label="Fermer la fiche">${ICONS.close}</button>
     </div>
-    <div class="action-row ${matchingDay ? '' : 'action-row--2'}">
-      <a class="btn btn--sm btn--apple" href="${escapeHtml(appleMapsUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">Apple Plans</a>
-      <a class="btn btn--sm btn--google" href="${escapeHtml(googleMapsUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">Google Maps</a>
+    <div class="action-row ${matchingDay ? 'action-row--route' : 'action-row--1'}">
+      <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
       ${
         matchingDay
           ? `<button type="button" class="btn btn--sm btn--map" data-jump-step-day="${escapeHtml(matchingDay.id)}" data-jump-place="${escapeHtml(place.id)}">Programme</button>`
@@ -1159,17 +1368,26 @@ function bindEvents() {
     if (jumpStepBtn) {
       const day = jumpStepBtn.getAttribute('data-jump-step-day');
       const placeId = jumpStepBtn.getAttribute('data-jump-place');
+      const stepId = jumpStepBtn.getAttribute('data-jump-step-id');
       if (day) selectItineraryDay(day);
       switchTab('itinerary');
-      if (placeId) {
+      if (placeId || stepId) {
         requestAnimationFrame(() => {
           const dayObj = DAYS.find((d) => d.id === day);
-          const stepObj = dayObj?.steps.find((s) => s.placeId === placeId);
+          const stepObj = stepId
+            ? dayObj?.steps.find((s) => s.id === stepId)
+            : dayObj?.steps.find((s) => s.placeId === placeId);
           if (stepObj) {
             document.getElementById(`step-${stepObj.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         });
       }
+      return;
+    }
+
+    const routeAppBtn = target.closest('[data-route-app]');
+    if (routeAppBtn) {
+      setRouteApp(routeAppBtn.getAttribute('data-route-app'));
       return;
     }
 
@@ -1253,9 +1471,59 @@ function registerServiceWorker() {
   }
 }
 
+function setRouteApp(app) {
+  if (app !== 'apple' && app !== 'google') return;
+  state.routeApp = app;
+  try {
+    localStorage.setItem(STORAGE_KEYS.routeApp, app);
+  } catch {
+    // ignore
+  }
+  document.querySelectorAll('[data-route-app]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-route-app') === app;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+  renderOverview();
+  renderItinerary();
+  renderCafesList();
+  const sheetPlace = getPlaceForId(state.selectedPlaceId);
+  if (sheetPlace && !document.getElementById('map-place-sheet')?.hidden) showMapPlaceSheet(sheetPlace);
+  showToast(app === 'apple' ? 'Itinéraires dans Apple Plans' : 'Itinéraires dans Google Maps');
+}
+
+/** Si on est pendant le séjour, le programme s'ouvre sur le jour en cours. */
+function syncTodayDay() {
+  const today = getTodayDay();
+  if (!today || state.autoDayId === today.id) return false;
+  state.autoDayId = today.id;
+  state.activeDayId = today.id;
+  return true;
+}
+
+/** Remet à jour « Maintenant / Ensuite » quand l'app revient au premier plan et chaque minute. */
+function startLiveClock() {
+  const refresh = () => {
+    if (syncTodayDay()) {
+      renderItinerary();
+      renderOverview();
+    } else {
+      updateNowCard();
+      applyStepHighlights();
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh();
+  });
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') refresh();
+  }, 60 * 1000);
+}
+
 function init() {
   initTheme();
   loadChecklistState();
+  loadRouteAppPreference();
   setupDialogBackdrops();
 
   try {
@@ -1271,12 +1539,15 @@ function init() {
     // ignore
   }
 
+  syncTodayDay();
+
   hydrateTaxiDialog();
   renderOverview();
   renderItinerary();
   renderInfo();
   bindEvents();
   switchTab(state.activeTab);
+  startLiveClock();
   registerServiceWorker();
 }
 

@@ -1708,3 +1708,203 @@ dialog.modal::backdrop {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------------- Maintenant / Ensuite ---------------- */
+.now-card {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 16px 16px 15px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.now-block--current {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.now-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-burgundy);
+  font-variant-numeric: tabular-nums;
+}
+
+.now-label--live {
+  color: var(--accent-pine);
+}
+
+.now-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-pine);
+  box-shadow: 0 0 0 0 var(--accent-pine-soft);
+  flex-shrink: 0;
+}
+
+.now-title {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+.now-title--big {
+  margin-top: 5px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.now-transit {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--bg-surface-soft);
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.now-transit svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-burgundy);
+}
+
+.now-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.now-actions:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.now-actions .btn--primary {
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .now-dot {
+    animation: now-pulse 2s ease-out infinite;
+  }
+
+  @keyframes now-pulse {
+    0% { box-shadow: 0 0 0 0 var(--accent-pine); }
+    70% { box-shadow: 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+}
+
+.hero-actions--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------------- Itinéraire : un bouton principal + carte ---------------- */
+.action-row--route {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.action-row--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.btn--route {
+  background: var(--accent-burgundy-bg);
+  color: #FFFDF9;
+  box-shadow: 0 2px 8px rgba(140, 29, 47, 0.2);
+}
+
+/* ---------------- Jour en cours & étape en cours ---------------- */
+.day-pill.is-today {
+  position: relative;
+}
+
+.day-pill.is-today::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent-pine);
+}
+
+.day-pill.is-today.is-active::after {
+  background: #FFFDF9;
+}
+
+.step-card.is-now {
+  border-color: var(--accent-pine);
+  box-shadow: 0 0 0 1px var(--accent-pine), var(--shadow-card);
+}
+
+.step-card.is-now .step-time::after {
+  content: " · En cours";
+  color: var(--accent-pine);
+}
+
+.step-card.is-next {
+  border-color: var(--border-gold);
+}
+
+.step-card.is-next .step-time::after {
+  content: " · Prochaine";
+  color: var(--accent-gold);
+}
+
+/* ---------------- Préférence d'appli d'itinéraire ---------------- */
+.route-pref-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.segmented-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.segmented-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--accent-burgundy);
+  box-shadow: 0 1px 4px var(--shadow-color-card);
+}
