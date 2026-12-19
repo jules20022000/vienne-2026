@@ -49,6 +49,8 @@ const ICONS = {
   taxi: `<svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><path d="M9 4h6v3H9z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/><path d="M6 17v2M18 17v2"/></svg>`,
   route: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>`,
   close: `<svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  history: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
+  eye: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
 };
 
 function escapeHtml(value) {
@@ -328,6 +330,73 @@ function renderPlaceActionButtons(place, mode = 'transit') {
       <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, mode))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
       <button type="button" class="btn btn--sm btn--map" data-focus-place="${placeId}">Voir sur la carte</button>
     </div>
+  `;
+}
+
+function renderHistoryAccordion(place, { compact = false } = {}) {
+  const fullHistory = place?.history || (place?.id ? PLACES?.[place.id]?.history : null);
+  const noteOnly = !fullHistory && place?.historyNote ? place.historyNote : null;
+  if (!fullHistory && !noteOnly) return '';
+
+  const sheetClass = compact ? ' accordion--history-sheet' : '';
+
+  if (noteOnly) {
+    return `
+      <details class="accordion accordion--history${sheetClass}">
+        <summary>
+          <span class="history-summary-wrap">
+            <span class="history-summary-label">${ICONS.history}<span>Histoire du lieu</span></span>
+          </span>
+        </summary>
+        <div class="accordion-body history-body">
+          <p class="history-intro">${escapeHtml(noteOnly)}</p>
+        </div>
+      </details>
+    `;
+  }
+
+  const pointsHtml =
+    Array.isArray(fullHistory.points) && fullHistory.points.length
+      ? `
+        <ul class="history-points">
+          ${fullHistory.points
+            .map(
+              (pt) => `
+              <li>
+                <strong>${escapeHtml(pt.label)}</strong>
+                <span>${escapeHtml(pt.text)}</span>
+              </li>
+            `
+            )
+            .join('')}
+        </ul>
+      `
+      : '';
+
+  const lookForHtml = fullHistory.lookFor
+    ? `
+      <div class="history-lookfor">
+        ${ICONS.eye}
+        <p><strong>À observer sur place :</strong> ${escapeHtml(fullHistory.lookFor)}</p>
+      </div>
+    `
+    : '';
+
+  return `
+    <details class="accordion accordion--history${sheetClass}">
+      <summary>
+        <span class="history-summary-wrap">
+          <span class="history-summary-label">${ICONS.history}<span>Point histoire</span></span>
+          ${fullHistory.era ? `<span class="history-summary-era">${escapeHtml(fullHistory.era)}</span>` : ''}
+        </span>
+      </summary>
+      <div class="accordion-body history-body">
+        ${fullHistory.title ? `<p class="history-heading">${escapeHtml(fullHistory.title)}</p>` : ''}
+        ${fullHistory.intro ? `<p class="history-intro">${escapeHtml(fullHistory.intro)}</p>` : ''}
+        ${pointsHtml}
+        ${lookForHtml}
+      </div>
+    </details>
   `;
 }
 
@@ -836,6 +905,7 @@ function renderItinerary() {
                   ? `<p class="step-meta-line">${[place.address, place.hours, place.price].filter(Boolean).map(escapeHtml).join(' · ')}</p>`
                   : ''
               }
+              ${place ? renderHistoryAccordion(place) : ''}
               ${
                 tipsList.length > 0
                   ? `
@@ -920,11 +990,12 @@ function renderCafesList() {
         <p class="step-desc">${escapeHtml(cafe.vibe)} · <strong>${escapeHtml(cafe.mustTry)}</strong></p>
         <p class="step-meta-line">${escapeHtml(cafe.bestDay)} · ${escapeHtml(cafe.walkFromHofburg)}</p>
         ${
-          cafe.notes || cafe.reservationStatus || cafe.reservationUrl
+          cafe.historyNote || cafe.notes || cafe.reservationStatus || cafe.reservationUrl
             ? `
             <details class="accordion">
-              <summary>Infos &amp; réservation</summary>
+              <summary>${cafe.historyNote ? 'Infos, histoire &amp; réservation' : 'Infos &amp; réservation'}</summary>
               <div class="accordion-body">
+                ${cafe.historyNote ? `<p class="cafe-history-note"><strong>Histoire :</strong> ${escapeHtml(cafe.historyNote)}</p>` : ''}
                 ${cafe.reservationStatus ? `<p><strong>Accès :</strong> ${escapeHtml(cafe.reservationStatus)}</p>` : ''}
                 ${cafe.notes ? `<p>${escapeHtml(cafe.notes)}</p>` : ''}
                 ${
@@ -1209,6 +1280,7 @@ function showMapPlaceSheet(place) {
       </div>
       <button type="button" class="sheet-close" id="btn-close-sheet" aria-label="Fermer la fiche">${ICONS.close}</button>
     </div>
+    ${renderHistoryAccordion(place, { compact: true })}
     <div class="action-row ${matchingDay ? 'action-row--route' : 'action-row--1'}">
       <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
       ${

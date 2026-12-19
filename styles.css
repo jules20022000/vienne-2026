@@ -1203,18 +1203,171 @@ details.accordion[open] > summary::before {
   margin-top: 4px;
 }
 
+details.accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.accordion:not([open])::details-content {
+  block-size: 0;
+  opacity: 0;
+}
+
+details.accordion[open]::details-content {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   details.accordion::details-content {
-    transition: content-visibility 0.26s allow-discrete, height 0.26s ease, opacity 0.22s ease;
-    height: 0;
-    opacity: 0;
-    overflow: clip;
+    transition: block-size 0.28s ease, opacity 0.22s ease, content-visibility 0.28s allow-discrete;
   }
+}
 
-  details.accordion[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
+/* Historical Dossier Accordions */
+details.accordion--history {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, var(--accent-gold-soft) 0%, var(--bg-surface-soft) 100%);
+}
+
+details.accordion--history > summary {
+  padding: 8px 0;
+  line-height: 1.28;
+}
+
+details.accordion--history > summary::before {
+  border-right-color: var(--accent-gold);
+  border-bottom-color: var(--accent-gold);
+}
+
+.history-summary-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.history-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.history-summary-label svg {
+  color: var(--accent-gold);
+}
+
+.history-summary-era {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 0.01em;
+}
+
+.history-body {
+  padding: 10px 0 13px;
+  border-top-color: var(--border-gold);
+  line-height: 1.52;
+}
+
+.history-body .history-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.28;
+}
+
+.history-body .history-intro {
+  margin: 6px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+  line-height: 1.54;
+}
+
+.history-body .history-points {
+  list-style: none;
+  margin: 11px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.history-body .history-points li {
+  margin: 0;
+  padding: 8px 10px 8px 11px;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-gold);
+}
+
+.history-body .history-points li strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.history-body .history-points li span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.history-lookfor {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--accent-burgundy-soft);
+  border: 1px solid var(--border-strong);
+}
+
+.history-lookfor svg {
+  color: var(--accent-burgundy);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.history-lookfor p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.history-lookfor strong {
+  color: var(--accent-burgundy);
+}
+
+.cafe-history-note {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  border-left: 3px solid var(--accent-gold);
+  color: var(--text-primary);
+}
+
+details.accordion--history-sheet {
+  margin-top: 10px;
+}
+
+details.accordion--history-sheet .history-body {
+  max-height: 34dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
 }
 
 /* Metro Lines */
@@ -1394,6 +1547,9 @@ details.accordion[open] > summary::before {
   right: 10px;
   bottom: 12px;
   z-index: 700;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-lg);

@@ -226,6 +226,30 @@ export const PLACES = {
     summary: 'Emblème gothique de Vienne et son toit de tuiles polychromes. Nef accessible gratuitement, parvis animé et vue sur les toits depuis la tour Nord (ascenseur).',
     tips: 'En cas de ciel dégagé, monter à la tour Nord (cloche Pummerin) pour la vue sur le toit en chevrons.',
     highlights: ['Toit de tuiles vernissées', 'Tour Nord en ascenseur (Pummerin)', 'Parvis Stephansplatz'],
+    history: {
+      title: 'Histoire · Cathédrale Saint-Étienne',
+      era: '1147 – 1945 · Gothique & cœur de Vienne',
+      intro: 'Consacrée dès 1147, la cathédrale Saint-Étienne (Stephansdom) est le cœur spirituel et géographique de Vienne depuis près de neuf siècles. Reconstruite en gothique à partir de 1359 sous le duc Rodolphe IV le Fondateur, elle a traversé les deux sièges ottomans (1529 et 1683) avant d’être ravagée par un incendie en avril 1945 puis restaurée grâce aux dons de toute l’Autriche.',
+      points: [
+        {
+          label: 'Le toit aux 230 000 tuiles',
+          text: 'Les tuiles vernissées en chevrons forment côté sud l’aigle bicéphale impérial des Habsbourg et, côté nord, les armoiries de la ville de Vienne et de la République d’Autriche.'
+        },
+        {
+          label: 'Le « Steffl » & la tour Nord inachevée',
+          text: 'La flèche Sud (136,4 m, achevée en 1433) servit pendant des siècles de tour de guet contre les incendies et les invasions. La tour Nord fut stoppée à 68 m en 1511 : selon la légende viennoise, son maître d’œuvre aurait rompu un pacte avec le diable.'
+        },
+        {
+          label: 'La Pummerin & les canons ottomans',
+          text: 'La tour Nord abrite la Pummerin (plus de 20 tonnes), plus grande cloche d’Autriche, coulée à l’origine en 1711 avec le bronze des canons ottomans abandonnés après le siège de 1683, puis refondue en 1951 après l’incendie de 1945.'
+        },
+        {
+          label: 'Mozart & les sépultures Habsbourg',
+          text: 'Mozart s’y est marié avec Constanze Weber en 1782 et ses funérailles y ont eu lieu en décembre 1791. Sous l’église, les catacombes conservent des urnes de bronze contenant les viscères des souverains Habsbourg (les corps reposent à la Crypte des Capucins, les cœurs à l’église des Augustins).'
+        }
+      ],
+      lookFor: 'À l’intérieur, cherchez sous la chaire gothique d’Anton Pilgram (1515) le célèbre autoportrait du sculpteur penché à une petite fenêtre (le « Fenstergucker ») avec compas et équerre.'
+    },
     officialUrl: 'https://www.stephanskirche.at/',
     transitFromPrev: 'U1 direct Hauptbahnhof → Stephansplatz (5 min)'
   },
@@ -247,6 +271,30 @@ export const PLACES = {
     summary: 'Promenade architecturale entre Stephansplatz et la Hofburg : colonne de la Peste (Pestsäule), lustres de Noël suspendus et façades historiques.',
     tips: 'S’arrêter devant la vitrine pâtissière du Café Demel (Kohlmarkt 14) juste avant la coupole Saint-Michel.',
     highlights: ['Colonne de la Peste', 'Lustres de Noël géants', 'Perspective sur la Michaelerkuppel'],
+    history: {
+      title: 'Histoire · Graben & Kohlmarkt',
+      era: 'Camp romain de Vindobona → Cour impériale',
+      intro: 'Ces deux artères piétonnes racontent deux mille ans d’urbanisme viennois : du fossé défensif d’un camp légionnaire romain jusqu’à la vitrine la plus chic des fournisseurs de la Cour impériale.',
+      points: [
+        {
+          label: 'Graben, l’ancien fossé romain',
+          text: '« Graben » signifie littéralement « fossé » : la rue suit le tracé des douves sud du camp romain de Vindobona (Ier–Ve s.). Le fossé fut comblé vers 1200 lors de l’agrandissement médiéval de Vienne — financé en partie par la colossale rançon en argent payée pour libérer le roi Richard Cœur de Lion, capturé près de Vienne en 1192.'
+        },
+        {
+          label: 'La Colonne de la Peste (Pestsäule, 1693)',
+          text: 'Commandée par l’empereur Léopold Ier après la grande épidémie de peste de 1679, ce monument baroque théâtral superpose nuages dorés, anges, allégorie de la Foi terrassant la Peste et l’empereur agenouillé en prière.'
+        },
+        {
+          label: 'Kohlmarkt, du charbon aux joyaux impériaux',
+          text: 'Ancien « marché au charbon de bois » médiéval dès le XIIIe siècle, la rue est devenue par sa proximité immédiate avec la Hofburg le fief des fournisseurs brevetés de la Cour (K.u.K. Hoflieferanten), dont la pâtisserie Demel (fondée en 1786).'
+        },
+        {
+          label: 'Le scandale de la Looshaus (1910)',
+          text: 'Au bout de Kohlmarkt, sur Michaelerplatz (n° 3), l’immeuble sans ornements conçu par Adolf Loos fit scandale face au palais impérial : surnommé « la maison sans sourcils », il aurait poussé François-Joseph à éviter cette sortie du palais.'
+        }
+      ],
+      lookFor: 'En arrivant sur Michaelerplatz au bout de Kohlmarkt, comparez d’un même coup d’œil la façade ultra-dépouillée de la Looshaus (1910) et la coupole néobaroque exubérante de la Hofburg juste en face.'
+    },
     officialUrl: 'https://www.wien.info/',
     transitFromPrev: '2 min à pied depuis Stephansplatz'
   },
@@ -268,6 +316,30 @@ export const PLACES = {
     summary: 'Ancienne résidence d’hiver des Habsbourg. Traverser Michaelerplatz, les cours (In der Burg, Heldenplatz) et visiter la salle d’apparat baroque de la Bibliothèque nationale (Prunksaal) ou le Musée Sisi.',
     tips: 'Entrée du Prunksaal sur Josefsplatz 1 : 35–45 min suffisent et l’effet waouh baroque est garanti.',
     highlights: ['Salle d’apparat Prunksaal (10 €, sans résa)', 'Cours impériales & Heldenplatz', 'École espagnole d’équitation (extérieur)'],
+    history: {
+      title: 'Histoire · Palais de la Hofburg & Prunksaal',
+      era: '1279 – 1918 · 600 ans de pouvoir Habsbourg',
+      intro: 'Résidence d’hiver et centre nerveux de la dynastie des Habsbourg pendant plus de six siècles, la Hofburg est passée d’un château fort médiéval à une véritable ville dans la ville de 18 ailes, 19 cours et près de 2 600 pièces.',
+      points: [
+        {
+          label: 'Un palais agrandi à chaque règne',
+          text: 'Chaque empereur y ajouta son empreinte, créant un musée vivant d’architecture du gothique (chapelle) à la Renaissance (porte des Suisses), du baroque (chancellerie et bibliothèque) jusqu’à la monumentale Neue Burg achevée au début du XXe siècle.'
+        },
+        {
+          label: 'La Prunksaal (1723–1726)',
+          text: 'Construite sous Charles VI par Johann Bernhard et Joseph Emanuel Fischer von Erlach, cette nef baroque de 77 m couronnée d’une coupole peinte par Daniel Gran abrite plus de 200 000 ouvrages anciens, dont la bibliothèque du prince Eugène de Savoie et des globes vénitiens de Coronelli.'
+        },
+        {
+          label: 'Heldenplatz, gloire & tragédie',
+          text: 'La « Place des Héros » met face à face les statues équestres du prince Eugène et de l’archiduc Charles (vainqueur de Napoléon à Aspern en 1809). Elle reste aussi marquée par le discours de Hitler annonçant l’Anschluss depuis le balcon de la Neue Burg le 15 mars 1938.'
+        },
+        {
+          label: 'L’École espagnole d’équitation',
+          text: 'Documentée dès 1565–1572, elle tire son nom des chevaux ibériques à l’origine des lipizzans. Aujourd’hui encore, la Hofburg abrite les bureaux du président fédéral autrichien.'
+        }
+      ],
+      lookFor: 'Au centre de Michaelerplatz, penchez-vous au-dessus des fouilles à ciel ouvert : ce sont les murs authentiques du quartier civil romain de Vindobona, à deux pas de la porte impériale.'
+    },
     officialUrl: 'https://www.onb.ac.at/en/museums/state-hall',
     transitFromPrev: '2 min à pied au bout de Kohlmarkt'
   },
@@ -289,6 +361,30 @@ export const PLACES = {
     summary: 'Le café historique sous les voûtes du Palais Ferstel, tout fraîchement rouvert en décembre 2026. Parfait pour la grande pause pâtisseries avant la nuit.',
     tips: 'Éviter les gros plats chauds ici. Si la file dépasse 15–20 min, filer chez Café Diglas im Schottenstift (3 min).',
     highlights: ['Voûtes néo-Renaissance du Palais Ferstel', 'Kaiserschmarrn (~13,90 €) à partager à deux', 'Apfelstrudel (~7,50 €) & Gulaschsuppe (~8,50–10,50 €)'],
+    history: {
+      title: 'Histoire · Café Central, Palais Ferstel & Herrengasse',
+      era: '1876 · Âge d’or des Kaffeehäuser viennois',
+      intro: 'Installé dans la Herrengasse — la « rue des Seigneurs » bordée de palais aristocratiques depuis la Renaissance — le Café Central incarne l’âge d’or de la culture des cafés viennois, inscrite au patrimoine immatériel de l’UNESCO en 2011.',
+      points: [
+        {
+          label: 'Le Palais Ferstel (1856–1860)',
+          text: 'Conçu par Heinrich von Ferstel dans un style néo-Renaissance vénitien et florentin pour héberger la Banque nationale et la Bourse, le bâtiment prête au café ses spectaculaires colonnes et voûtes en croisée d’ogives.'
+        },
+        {
+          label: 'Le salon intellectuel de 1900',
+          text: 'Ouvert en 1876, le Café Central devint le « salon prolongé » de la Vienne Fin-de-siècle : Sigmund Freud, Stefan Zweig, Arthur Schnitzler, Adolf Loos et Léon Trotski (qui y jouait aux échecs entre 1907 et 1914) y avaient leurs habitudes.'
+        },
+        {
+          label: 'L’anecdote de Peter Altenberg',
+          text: 'L’écrivain bohème Peter Altenberg y passait tellement de temps qu’il donnait l’adresse du Café Central pour recevoir son courrier ! Sa statue en papier mâché accueille toujours les visiteurs près de l’entrée.'
+        },
+        {
+          label: 'L’art de vivre du Kaffeehaus',
+          text: 'Le principe historique viennois : pour le prix d’un seul Melange (servi sur un plateau argenté avec un verre d’eau), on pouvait lire gratuitement la presse internationale et refaire le monde pendant des heures.'
+        }
+      ],
+      lookFor: 'En sortant, traversez la galerie intérieure du Palais Ferstel (Ferstel-Passage) et sa fontaine néo-Renaissance inspirée de l’ondine du Danube (Donaunixenbrunnen).'
+    },
     officialUrl: 'https://cafecentral.wien/en/',
     transitFromPrev: '4 min à pied depuis la Hofburg via Herrengasse'
   },
@@ -310,6 +406,26 @@ export const PLACES = {
     summary: 'Le grand Christkindlmarkt face à l’Hôtel de Ville néogothique illuminé : parc féerique, arbre aux cœurs (Herzerlbaum), grande patinoire et chalets gourmands.',
     tips: 'Prévoir des espèces pour les chalets et la consigne (Pfand) des tasses de Noël.',
     highlights: ['Façade illuminée du Rathaus', 'Patinoire & arbre aux cœurs (Herzerlbaum)', 'Dîner street-food & vin chaud'],
+    history: {
+      title: 'Histoire · Le Rathaus, la Ringstraße & le Christkindlmarkt',
+      era: '1298 & 1857–1883 · Vitrine impériale du Ring',
+      intro: 'La place de l’Hôtel de Ville est l’un des décors les plus théâtraux de la Ringstraße, le grand boulevard circulaire inauguré en 1865 par François-Joseph Ier à la place des anciens remparts médiévaux.',
+      points: [
+        {
+          label: 'La Ringstraße, manifeste de l’historicisme',
+          text: 'En décembre 1857, l’empereur ordonne la démolition des fortifications pour entourer la vieille ville d’un boulevard monumental. Chaque édifice adopte le style de son idéal : néogrec pour le Parlement (démocratie), néobaroque pour le Burgtheater, néogothique pour le Rathaus (libertés bourgeoises).'
+        },
+        {
+          label: 'L’astuce du Rathausmann (1883)',
+          text: 'L’architecte Friedrich von Schmidt s’inspira des hôtels de ville gothiques flamands (Bruxelles). Pour ne pas dépasser les 99 m de la Votivkirche voisine, il arrêta la tour à 98 m… puis la coiffa du Rathausmann en cuivre (3,4 m), dépassant tout de même les 100 m !'
+        },
+        {
+          label: 'Sept siècles de marchés de Noël',
+          text: 'La tradition remonte à 1298, quand le duc Albert Ier accorda aux Viennois le privilège d’un marché de décembre (Dezembermarkt / Krippenmarkt). Installé sur Rathausplatz depuis 1975, il est devenu le symbole hivernal de la ville.'
+        }
+      ],
+      lookFor: 'Juste en face du Rathaus, de l’autre côté du Ring, admirez la façade néobaroque du Burgtheater (1888), théâtre national de langue allemande où brillèrent les plus grands dramaturges autrichiens.'
+    },
     officialUrl: 'https://www.christkindlmarkt.at/',
     transitFromPrev: '7 min à pied depuis Café Central'
   },
@@ -331,6 +447,26 @@ export const PLACES = {
     summary: 'Village de Noël raffiné face au miroir d’eau du Belvédère Supérieur, bordé par les jardins baroques en terrasses.',
     tips: 'Boire un chocolat chaud ou manger un bretzel au calme dès 11h avant d’entrer au palais à 12h15.',
     highlights: ['Reflet du palais sur le bassin', 'Chalets calmes dès 11h00', 'Jardins baroques gratuits'],
+    history: {
+      title: 'Histoire · Jardins du Belvédère & Prince Eugène',
+      era: '1714 – 1723 · Un Versailles baroque en terrasses',
+      intro: 'Avant d’entrer au musée, la promenade dans les jardins raconte la destinée romanesque du prince Eugène de Savoie (1663–1736), l’homme qui a façonné la puissance autrichienne du XVIIIe siècle.',
+      points: [
+        {
+          label: 'Le général rejeté par Louis XIV',
+          text: 'Né à Paris dans une famille franco-savoyarde, Eugène se vit refuser un commandement militaire par Louis XIV. Parti offrir ses services aux Habsbourg à 19 ans, il participa à la libération de Vienne en 1683 et devint le plus grand stratège de l’Empire.'
+        },
+        {
+          label: 'Un jardin signé par un élève de Le Nôtre',
+          text: 'Dessinés entre 1717 et 1723 par Dominique Girard (ancien collaborateur d’André Le Nôtre à Versailles), les jardins relient le Belvédère Inférieur (résidence d’été) au Belvédère Supérieur (palais des fêtes) par trois grandes terrasses symétriques.'
+        },
+        {
+          label: 'De l’ombre vers l’Olympe',
+          text: 'Le programme sculpté forme une allégorie baroque ascendante : on monte du monde souterrain (en bas), gardé par des sphinx symbolisant force et sagesse, jusqu’au Parnasse et à l’Olympe autour du Belvédère Supérieur.'
+        }
+      ],
+      lookFor: 'Depuis le miroir d’eau devant la façade sud (côté marché de Noël), observez comment le bassin a été calculé pour refléter intégralement la silhouette baroque du palais.'
+    },
     officialUrl: 'https://www.weihnachtsdorf.at/schloss-belvedere/',
     transitFromPrev: '10–12 min à pied depuis le Motel One'
   },
@@ -352,6 +488,30 @@ export const PLACES = {
     summary: 'Palais baroque abritant la plus grande collection au monde de Gustav Klimt (Le Baiser, Judith) ainsi que des chefs-d’œuvre d’Egon Schiele et Kokoschka.',
     tips: 'Monter au 1er étage pour la salle Klimt et la salle de marbre avec vue sur les jardins et le centre-ville.',
     highlights: ['Le Baiser de Gustav Klimt', 'Œuvres d’Egon Schiele', 'Grand escalier & salle de marbre'],
+    history: {
+      title: 'Histoire · Belvédère Supérieur, 1955 & Sécession',
+      era: '1723 · 1908 · 1955 · Baroque, Klimt & Liberté',
+      intro: 'Édifié entre 1717 et 1723 par Johann Lukas von Hildebrandt pour les fêtes somptueuses du prince Eugène, le Belvédère Supérieur est à la fois un joyau baroque, un sanctuaire de la Sécession viennoise et le lieu de naissance de l’Autriche moderne.',
+      points: [
+        {
+          label: 'L’un des premiers musées publics du monde',
+          text: 'Racheté par l’impératrice Marie-Thérèse en 1752 après la mort du prince Eugène, le palais ouvrit la galerie impériale de peintures au public dès 1781 — bien avant la plupart des grands musées européens.'
+        },
+        {
+          label: '15 mai 1955 : « Österreich ist frei ! »',
+          text: 'Dans la majestueuse Salle de marbre (Marmorsaal) fut signé le Traité d’État autrichien mettant fin à dix ans d’occupation alliée d’après-guerre et consacrant la neutralité du pays. Le ministre Leopold Figl brandit le traité sur le balcon devant une foule en liesse.'
+        },
+        {
+          label: 'Le Baiser de Gustav Klimt (1907–1908)',
+          text: 'Sommet du « cycle d’or » de Klimt, peint avec de véritables feuilles d’or après son voyage devant les mosaïques byzantines de Ravenne. Les motifs géométriques rectangulaires évoquent le masculin, les spirales et fleurs le féminin.'
+        },
+        {
+          label: 'La relève expressionniste',
+          text: 'À côté de Klimt, le musée expose Egon Schiele et Oskar Kokoschka, figures radicales du tournant du XXe siècle qui brisèrent l’esthétique décorative de 1900 par des portraits psychologiques intenses.'
+        }
+      ],
+      lookFor: 'Dans le vestibule d’entrée (Sala Terrena), levez les yeux vers les quatre atlantes colossaux qui soutiennent littéralement la voûte sur leurs épaules — signature théâtrale de Hildebrandt.'
+    },
     officialUrl: 'https://www.belvedere.at/',
     transitFromPrev: 'Sur place, juste derrière le marché'
   },
@@ -373,6 +533,30 @@ export const PLACES = {
     summary: 'Marché gastronomique incontournable : falafels, mezzés orientaux (Neni), spécialités autrichiennes, soupes chaudes et étals d’épices.',
     tips: 'Depuis le Belvédère : tram D (Schloss Belvedere → Schwarzenbergplatz) puis 8 min à pied, ou ~20 min de marche directe.',
     highlights: ['Neni (mezzés chauds) ou Urbanek', 'Comptoirs rapides et variés', 'À 6 min à pied de Karlskirche'],
+    history: {
+      title: 'Histoire · Naschmarkt & Art nouveau de la Wienzeile',
+      era: '1774 – 1916 · Rivière enfouie & Jugendstil',
+      intro: 'Ventre gourmand de Vienne depuis le XVIIIe siècle, le Naschmarkt cache une prouesse d’ingénierie urbaine sous ses pavés et est encadré par les plus célèbres façades Art nouveau de la ville.',
+      points: [
+        {
+          label: 'Un marché posé sur une rivière souterraine',
+          text: 'Le Naschmarkt recouvre directement le lit voûté de la rivière Vienne (Wienfluss), canalisée et enterrée entre 1895 et 1900 sous la direction d’Otto Wagner pour assainir la ville et tracer un boulevard impérial.'
+        },
+        {
+          label: 'Pourquoi « Naschmarkt » ?',
+          text: 'Apparu en 1774 comme marché au lait et aux produits agricoles, son nom viendrait d’« Aschenmarkt » (des seaux de lait en bois de frêne, Asch), glissant ensuite par jeu de langue vers le verbe naschen (« grignoter »). Les pavillons alignés actuels datent de 1916.'
+        },
+        {
+          label: 'Les façades Jugendstil d’Otto Wagner (1898)',
+          text: 'Juste en bordure du marché, sur Linke Wienzeile (n° 38 et 40), Otto Wagner signa deux manifestes de la Sécession viennoise : la Majolikahaus entièrement parée de céramiques florales multicolores et sa voisine aux médaillons dorés.'
+        },
+        {
+          label: 'Le pavillon de la Sécession au bout de l’allée',
+          text: 'À l’extrémité est du marché se dresse le bâtiment de la Sécession (1898, Joseph Maria Olbrich), coiffé d’une coupole ajourée de feuilles de laurier dorées — affectueusement surnommée « le chou doré » par les Viennois.'
+        }
+      ],
+      lookFor: 'En sortant côté Linke Wienzeile n° 40, prenez 2 minutes pour lever les yeux vers la façade fleurie en céramique de la Majolikahaus — un contraste saisissant avec le baroque impérial.'
+    },
     officialUrl: 'https://www.wien.info/',
     transitFromPrev: '~20 min à pied ou tram D puis 8 min de marche'
   },
@@ -394,6 +578,30 @@ export const PLACES = {
     summary: 'Chef-d’œuvre baroque à coupole verte reflété dans son bassin, entouré du marché Art Advent : artisans sélectionnés, punch et cuisine 100 % bio.',
     tips: 'Profiter du coucher de soleil vers 16h00 pour voir la façade baroque s’illuminer sur le bassin.',
     highlights: ['Façade baroque reflétée dans l’eau', 'Art Advent : 100 % bio & artisanal', 'Punch chaud à la pomme / vin chaud bio'],
+    history: {
+      title: 'Histoire · Karlskirche & Pavillons de Karlsplatz',
+      era: '1713 – 1737 · Vœu contre la peste & Rome impériale',
+      intro: 'Chef-d’œuvre le plus audacieux du baroque viennois, l’église Saint-Charles-Borromée (Karlskirche) est née d’un vœu impérial lors de la dernière grande peste qui frappa Vienne en 1713.',
+      points: [
+        {
+          label: 'Le vœu de l’empereur Charles VI',
+          text: 'En 1713, l’empereur jure d’ériger une église dédiée à son saint patron Charles Borromée — archevêque de Milan qui soigna les pestiférés au XVIe siècle — si l’épidémie épargne Vienne. Le chantier débute en 1716 sous Johann Bernhard Fischer von Erlach et s’achève en 1737 avec son fils.'
+        },
+        {
+          label: 'Un manifeste architectural universel',
+          text: 'Pour proclamer Vienne héritière de Rome et de Constantinople, l’architecte ose un assemblage inédit : portique de temple grec, coupole ovale baroque de 72 m inspirée de Saint-Pierre de Rome et deux pavillons latéraux.'
+        },
+        {
+          label: 'Les deux colonnes inspirées de Trajan',
+          text: 'Hautes de 33 m, elles reprennent la colonne Trajane de Rome avec des bas-reliefs en spirale retraçant la vie de saint Charles Borromée, tout en évoquant les Colonnes d’Hercule et la devise impériale « Constance et Force ».'
+        },
+        {
+          label: 'Les pavillons Art nouveau de Karlsplatz (1899)',
+          text: 'Sur le côté de la place, ne manquez pas les deux anciens pavillons du métro Stadtbahn dessinés par Otto Wagner : ossature métallique vert réséda, plaques de marbre blanc et tournesols dorés.'
+        }
+      ],
+      lookFor: 'Sur le fronton triangulaire au-dessus des colonnes grecques, le relief raconte en pierre la détresse des Viennois durant la peste de 1713, puis leur délivrance.'
+    },
     officialUrl: 'https://divinaart.at/',
     transitFromPrev: '6 min à pied depuis le Naschmarkt'
   },
@@ -415,6 +623,30 @@ export const PLACES = {
     summary: 'Le marché le plus chaleureux et intimiste de Vienne, niché dans les ruelles pavées du quartier Spittelberg juste derrière le MuseumsQuartier.',
     tips: 'Goûter les Käsespätzle, le Langos ou les marrons chauds dans Spittelberggasse.',
     highlights: ['Ruelles pavées Biedermeier illuminées', 'Traversée du MuseumsQuartier (MQ)', 'Meilleure street-food & punch du soir'],
+    history: {
+      title: 'Histoire · Spittelberg & MuseumsQuartier',
+      era: '1683 · Biedermeier (1815–1848) · Écuries impériales',
+      intro: 'La balade du soir relie deux métamorphoses fascinantes de Vienne : les anciennes écuries monumentales des empereurs et un ancien faubourg sulfureux sauvé de la démolition.',
+      points: [
+        {
+          label: 'Le MuseumsQuartier, ex-Écuries impériales',
+          text: 'En traversant les cours du MQ depuis Karlskirche, vous marchez dans les anciennes Hofstallungen bâties en 1725 par Fischer von Erlach pour héberger 600 chevaux et 200 carrosses impériaux — reconverties en 2001 en immense pôle culturel.'
+        },
+        {
+          label: 'Un faubourg né d’un hôpital et reconstruit en Biedermeier',
+          text: 'Spittelberg tire son nom d’un hôpital (Spital) fondé au XVIe siècle au pied de la colline. Rasé pendant le siège ottoman de 1683, le quartier fut reconstruit au XVIIIe siècle puis à l’époque Biedermeier (1815–1848) en ruelles pavées étroites et maisons basses à cours intérieures (Pawlatschenhöfe).'
+        },
+        {
+          label: 'Un passé très sulfureux !',
+          text: 'Au XIXe siècle, Spittelberg avait la réputation d’être le quartier des tavernes bruyantes, des musiciens de rue et des maisons closes — l’empereur Joseph II lui-même s’y serait aventuré incognito.'
+        },
+        {
+          label: 'Sauvé par les artistes dans les années 1970',
+          text: 'Délabré et promis aux bulldozers, le quartier fut sauvé par une mobilisation d’artistes, d’étudiants et d’habitants qui réhabilitèrent ses façades pastel. Son marché de Noël intimiste y a vu le jour en 1986.'
+        }
+      ],
+      lookFor: 'Dans Spittelberggasse et Gutenberggasse, jetez un œil dans les passages ouverts (Durchhäuser) menant aux cours intérieures pavées et galeries en bois typiques du Vienne Biedermeier.'
+    },
     officialUrl: 'https://www.spittelberg.at/',
     transitFromPrev: '15–18 min à pied via MuseumsQuartier'
   },
@@ -436,6 +668,26 @@ export const PLACES = {
     summary: 'Palais des Habsbourg abritant la collection Batliner (Monet à Picasso : Chagall, Matisse, Rothko), les appartements d’apparat et de grandes expos temporaires.',
     tips: 'Monter par l’escalator de la terrasse face à l’Opéra dès 10h00 pour éviter la file.',
     highlights: ['Collection Monet à Picasso', 'Salles d’apparat des Habsbourg', 'Terrasse panoramique face à l’Opéra'],
+    history: {
+      title: 'Histoire · Palais Albertina & Bastion des Augustins',
+      era: 'Remparts médiévaux → Collection du duc Albert (1795)',
+      intro: 'Si l’Albertina domine la place et l’Opéra, ce n’est pas un hasard : le palais repose directement sur l’un des tout derniers bastions conservés des anciens remparts de Vienne.',
+      points: [
+        {
+          label: 'Perché sur l’Augustinerbastei',
+          text: 'Alors que presque toutes les fortifications viennoises furent rasées à partir de 1857 pour créer la Ringstraße, ce massif bastion du XVIe siècle a été conservé comme socle monumental du palais.'
+        },
+        {
+          label: 'Le duc Albert de Saxe-Teschen',
+          text: 'Le musée porte le prénom du duc Albert (1738–1822), gendre de l’impératrice Marie-Thérèse, qui installa ici dès 1795 sa fabuleuse collection d’estampes et de dessins — aujourd’hui riche de plus d’un million d’œuvres, dont le célèbre Lièvre d’Albrecht Dürer.'
+        },
+        {
+          label: 'Salles d’apparat & modernisme',
+          text: 'Réaménagés en style néoclassique dans les années 1820 pour l’archiduc Charles, les vingt salons d’apparat des Habsbourg dialoguent aujourd’hui avec la collection Batliner (Monet, Degas, Chagall, Picasso) et l’audacieux auvent en titane « Soravia Wing » signé Hans Hollein (2003).'
+        }
+      ],
+      lookFor: 'Avant d’entrer, faites deux pas sur la terrasse au pied de la statue équestre de l’archiduc Albert : vous êtes littéralement au niveau des anciens remparts, avec l’une des plus belles vues plongeantes sur l’Opéra.'
+    },
     officialUrl: 'https://www.albertina.at/',
     transitFromPrev: 'U1 Hauptbahnhof → Karlsplatz (5 min) + 4 min à pied'
   },
@@ -457,6 +709,30 @@ export const PLACES = {
     summary: 'L’une des scènes lyriques les plus célèbres au monde, juste en face de l’Albertina : façade néo-Renaissance, loggia et arcades sur le Ring.',
     tips: 'Avec le créneau Schönbrunn à 14h30, privilégier l’extérieur pour garder une marge confortable avant le U4 de 13h30.',
     highlights: ['Façade néo-Renaissance & loggia', 'Juste en face de l’Albertina', 'À 2 min du métro U4 Karlsplatz'],
+    history: {
+      title: 'Histoire · Wiener Staatsoper (Opéra d’État)',
+      era: '1869 & 1955 · Drame des architectes & renaissance',
+      intro: 'Premier grand monument inauguré sur la nouvelle Ringstraße le 25 mai 1869 avec Don Giovanni de Mozart, la Staatsoper est le temple lyrique de Vienne — mais son histoire débute par une tragédie.',
+      points: [
+        {
+          label: 'Le destin tragique de ses deux architectes',
+          text: 'Après un rehaussement de la chaussée du Ring, la presse moqua le bâtiment en le surnommant « la malle échouée » et François-Joseph émit de vives réserves. Effondré, Eduard van der Nüll se suicida en 1868 et August Sicard von Sicardsburg mourut peu après, sans voir l’inauguration.'
+        },
+        {
+          label: 'La phrase culte de François-Joseph',
+          text: 'Bouleversé par ce drame, l’empereur jura de ne plus jamais critiquer publiquement une œuvre artistique et se contenta dès lors de sa formule polie devenue célèbre : « Es war sehr schön, es hat mich sehr gefreut » (« C’était très beau, cela m’a beaucoup plu »).'
+        },
+        {
+          label: 'Bombardé en 1945, ressuscité en 1955',
+          text: 'Détruit par un bombardement le 12 mars 1945 (seuls la façade, l’escalier d’honneur, le foyer Schwind et le salon de thé furent épargnés), l’Opéra fut reconstruit avec ferveur et rouvert le 5 novembre 1955 avec Fidelio de Beethoven, hymne à la liberté.'
+        },
+        {
+          label: 'L’âge d’or de Gustav Mahler',
+          text: 'Directeur de 1897 à 1907, Gustav Mahler révolutionna la mise en scène et imposa le silence absolu (et l’extinction des lumières) dans la salle pendant les représentations.'
+        }
+      ],
+      lookFor: 'Observez les cinq grandes arcades de la loggia donnant sur l’Opernring : elles font partie des éléments originaux de 1869 qui ont miraculeusement survécu au bombardement de 1945.'
+    },
     officialUrl: 'https://www.wiener-staatsoper.at/',
     transitFromPrev: '1 min à pied en descendant de l’Albertina'
   },
@@ -478,6 +754,22 @@ export const PLACES = {
     summary: 'Le kiosque à saucisses le plus célèbre de Vienne, posé au pied de l’Albertina face à l’Opéra. Rapide, chaud et typiquement viennois.',
     tips: 'Commander une Käsekrainer (saucisse au fromage) ou une Bosna avec pain frais et moutarde douce.',
     highlights: ['Käsekrainer légendaire', 'Service express avant le métro U4', 'Alternative chauffée à 50 m : Café Mozart'],
+    history: {
+      title: 'Histoire · La culture des Würstelstände (UNESCO)',
+      era: 'Empire austro-hongrois → UNESCO 2024',
+      intro: 'Bien plus qu’un simple snack de rue, les kiosques à saucisses viennois (Wiener Würstelstände) ont été inscrits au patrimoine culturel immatériel de l’UNESCO en Autriche en novembre 2024.',
+      points: [
+        {
+          label: 'Nés sur des charrettes impériales',
+          text: 'Apparus sous la monarchie austro-hongroise comme charrettes ambulantes confiées notamment aux invalides de guerre pour leur garantir un revenu, ils obtinrent le droit de devenir des kiosques fixes en 1969.'
+        },
+        {
+          label: 'Le grand égalisateur social de Vienne',
+          text: 'Posé entre l’Albertina et la Staatsoper, le kiosque Bitzinger illustre parfaitement cette tradition : le soir, amateurs d’opéra en smoking et passants pressés s’y retrouvent coude à coude autour d’une Käsekrainer (saucisse fumée au fromage, née en Haute-Autriche dans les années 1970).'
+        }
+      ],
+      lookFor: 'Dans le jargon viennois, commander une « Eitrige mit Bugl » (une Käsekrainer avec le croûton du pain) fait sourire les habitués du comptoir.'
+    },
     officialUrl: 'https://www.bitzinger-wien.at/',
     transitFromPrev: '1 min à pied entre Albertina et Opéra'
   },
@@ -499,6 +791,17 @@ export const PLACES = {
     summary: 'Café-restaurant traditionnel juste à côté de l’Albertina, parfait si le froid donne envie d’un déjeuner assis avant Schönbrunn.',
     tips: 'Prendre un plat simple ou une soupe rapide pour ne pas manquer le départ U4 à 13h30.',
     highlights: ['À 50 m de l’Albertina', 'Soupes & classiques viennois', 'Intérieur calme et chauffé'],
+    history: {
+      title: 'Histoire · Café Mozart & « Le Troisième Homme »',
+      era: '1794 · Cinéma & tradition viennoise',
+      intro: 'Fondé en 1794 à deux pas de l’Albertina et rebaptisé Café Mozart en 1929, ce café classique servit de refuge à l’écrivain Graham Greene lorsqu’il écrivit le scénario du film culte « Le Troisième Homme » (1949) sur la Vienne d’après-guerre.',
+      points: [
+        {
+          label: 'Un décor d’après-guerre mythique',
+          text: 'Dans le film, la terrasse du Café Mozart et les ruelles alentour incarnent la Vienne occupée par les quatre puissances alliées — une atmosphère qui contraste avec le confort feutré de ses salons actuels.'
+        }
+      ]
+    },
     officialUrl: 'https://www.cafe-mozart.at/',
     transitFromPrev: '1 min à pied depuis Albertinaplatz'
   },
@@ -520,6 +823,26 @@ export const PLACES = {
     summary: 'Grand parterre à la française, fontaine de Neptune et perspective impériale sur la Gloriette. Indispensable de jour avant le coucher du soleil.',
     tips: 'Rester sur le grand parterre et devant la fontaine de Neptune pour revenir sans courir à l’entrée à 14h25.',
     highlights: ['Vue dégagée sur la Gloriette', 'Fontaine de Neptune', 'Lumière d’hiver avant 14h30'],
+    history: {
+      title: 'Histoire · Parc impérial, Fontaine de Neptune & Gloriette',
+      era: '1752 – 1780 · Paysage théâtral de Marie-Thérèse',
+      intro: 'Redessiné dans les années 1770 par Johann Ferdinand Hetzendorf von Hohenberg sous l’impératrice Marie-Thérèse, le parc prolonge le château sur plus d’un kilomètre en un vaste théâtre baroque à la française.',
+      points: [
+        {
+          label: 'La Gloriette (1775)',
+          text: 'Érigée au sommet de la colline en colonnade triomphale dédiée à la « guerre juste » et à la victoire de Kolin (1757) contre la Prusse, elle réutilise en partie les pierres d’un palais Renaissance inachevé (Schloss Neugebäude). Elle servait de salle de petit-déjeuner et de belvédère impérial.'
+        },
+        {
+          label: 'La Fontaine de Neptune (1780)',
+          text: 'Sculptée par Wilhelm Beyer au pied de la colline, elle met en scène le dieu des mers apaisant les flots — allégorie classique du bon souverain qui maîtrise le destin de son empire.'
+        },
+        {
+          label: 'Le plus ancien zoo du monde (1752)',
+          text: 'Dans la partie ouest du parc, la ménagerie impériale fondée en 1752 par François-Étienne de Lorraine (époux de Marie-Thérèse) est toujours ouverte : c’est le plus vieux zoo du monde encore en activité.'
+        }
+      ],
+      lookFor: 'Depuis le pied de la Fontaine de Neptune, retournez-vous vers le château : l’axe central a été tracé pour encadrer parfaitement la façade jaune entre les deux allées de statues mythologiques.'
+    },
     officialUrl: 'https://www.schoenbrunn.at/',
     transitFromPrev: 'U4 Karlsplatz → Schönbrunn (~10 min) + 10 min à pied'
   },
@@ -541,6 +864,30 @@ export const PLACES = {
     summary: 'Résidence d’été des Habsbourg : parcours complet des 40 salles d’apparat (François-Joseph, Sisi, Grande Galerie, salon des Millions) avec audioguide français.',
     tips: 'Avoir les billets QR prêts sur iPhone à l’entrée principale entre 14h30 et 14h45.',
     highlights: ['40 salles impériales (Palace Ticket)', 'Grande Galerie des réceptions', 'Audioguide français inclus'],
+    history: {
+      title: 'Histoire · Le Château de Schönbrunn & les Habsbourg',
+      era: '1612 – 1918 · Résidence d’été & UNESCO',
+      intro: 'Son nom vient de « Schöner Brunnen » (« belle source »), découverte selon la légende en 1612 par l’empereur Matthias à la chasse. Transformé en résidence d’été monumentale sous Marie-Thérèse (1743–1749), le château compte 1 441 pièces et est classé à l’UNESCO depuis 1996.',
+      points: [
+        {
+          label: 'Le célèbre « jaune Schönbrunn »',
+          text: 'Cette teinte ocre dorée, adoptée au XIXe siècle pour évoquer l’or à moindre coût, devint la couleur officielle des palais, gares et bâtiments publics de tout l’Empire austro-hongrois.'
+        },
+        {
+          label: 'Mozart enfant & le salon des Glaces (1762)',
+          text: 'À seulement 6 ans, Wolfgang Amadeus Mozart donna ici son premier concert devant la famille impériale — et, dit-on, sauta spontanément sur les genoux de Marie-Thérèse pour l’embrasser.'
+        },
+        {
+          label: 'Napoléon & le Congrès de Vienne',
+          text: 'Napoléon Bonaparte y établit son quartier général en 1805 et 1809 ; quelques années plus tard, en 1814–1815, la Grande Galerie de 40 m accueillit les bals fastueux du Congrès de Vienne qui redessina l’Europe.'
+        },
+        {
+          label: 'La fin d’un empire de 640 ans (1918)',
+          text: 'L’empereur François-Joseph Ier y naquit en 1830 et y mourut en 1916 dans une chambre d’une sobriété étonnante. Le 11 novembre 1918, dans le Salon Bleu chinois, l’empereur Charles Ier y signa l’acte renonçant aux affaires de l’État.'
+        }
+      ],
+      lookFor: 'Pendant la visite, comparez l’austérité militaire du lit en fer de François-Joseph Ier avec la somptuosité rococo du Salon des Millions (boiseries en bois de rose et miniatures indo-persanes).'
+    },
     officialUrl: 'https://www.schoenbrunn.at/',
     transitFromPrev: '3 min à pied en redescendant du grand parterre'
   },
@@ -562,6 +909,22 @@ export const PLACES = {
     summary: 'Cour d’honneur impériale illuminée devant le château jaune Marie-Thérèse : sapin monumental, concerts de Noël, artisanat raffiné et tasses collector.',
     tips: 'Rejoindre la station U4 Schönbrunn vers 17h45 pour arriver serein chez Plachutta à 18h30.',
     highlights: ['Cour d’honneur illuminée à la nuit tombée', 'Grand sapin impérial', 'Tasses collector Schönbrunn'],
+    history: {
+      title: 'Histoire · L’Ehrenhof (Cour d’honneur)',
+      era: 'XVIIIe s. · Protocole impérial & Avent',
+      intro: 'Le marché de Noël s’installe au cœur de l’Ehrenhof, la vaste cour d’honneur encadrée par les deux ailes basses du palais où s’arrêtaient jadis les carrosses des ambassadeurs et de la noblesse venus saluer la cour d’été.',
+      points: [
+        {
+          label: 'Les obélisques aux aigles dorés',
+          text: 'Aux grilles d’entrée, les deux obélisques surmontés d’aigles napoléoniens/impériaux marquent le seuil cérémoniel du domaine — les aigles actuels ont été posés lors de l’occupation par Napoléon en 1805–1809 puis conservés comme trophées d’histoire.'
+        },
+        {
+          label: 'Du marché impérial au Neujahrsmarkt',
+          text: 'Créé en 1994 dans ce décor baroque, ce marché met à l’honneur l’artisanat traditionnel autrichien (verre soufflé, bois tourné, céramique) et se prolonge après Noël en marché du Nouvel An.'
+        }
+      ],
+      lookFor: 'À la tombée de la nuit (dès 16h), reculez vers le grand portail d’entrée pour embrasser d’un seul regard le sapin illuminé et toute la façade jaune du château.'
+    },
     officialUrl: 'https://www.weihnachtsmarkt-schoenbrunn.at/',
     transitFromPrev: 'Directement dans la cour à la sortie du château'
   },
@@ -583,6 +946,26 @@ export const PLACES = {
     summary: 'Grande maison viennoise juste derrière l’Opéra : le dîner final idéal pour savourer la Wiener Schnitzel de veau dorée et le Tafelspitz traditionnel.',
     tips: 'Partager ou comparer une Schnitzel de veau et un Tafelspitz (servi avec bouillon, os à moelle et sauce ciboulette/raifort).',
     highlights: ['Wiener Schnitzel de veau', 'Tafelspitz dans son caquelon', 'À 3 min du métro Karlsplatz (U1)'],
+    history: {
+      title: 'Histoire · Walfischgasse & le rituel du Tafelspitz',
+      era: 'XVIe – XIXe s. · Rue de la Baleine & table impériale',
+      intro: 'Dernier dîner au cœur de l’histoire gourmande viennoise, dans une ruelle toute proche des anciens remparts de la porte de Carinthie.',
+      points: [
+        {
+          label: 'Walfischgasse, la « rue de la Baleine »',
+          text: 'Son nom vient d’une célèbre auberge du XVIe siècle, « Zum goldenen Walfisch » (À la Baleine d’or), qui suspendait une véritable côte de baleine au-dessus de son enseigne pour attirer les voyageurs.'
+        },
+        {
+          label: 'Le Tafelspitz, plat fétiche de François-Joseph',
+          text: 'Cette pointe de culotte de bœuf mijotée longuement au bouillon et servie en rituel (bouillon, os à moelle sur pain noir grillé, viande tendre avec sauce ciboulette et compote de pommes au raifort Apfelkren) était le plat quotidien favori de l’empereur François-Joseph Ier.'
+        },
+        {
+          label: 'La Wiener Schnitzel',
+          text: 'Codifiée à Vienne au XIXe siècle, l’authentique Wiener Schnitzel est obligatoirement préparée avec une fine escalope de veau panée et soufflée à la poêle, servie traditionnellement avec un quartier de citron et une salade de pommes de terre tiède.'
+        }
+      ],
+      lookFor: 'Si vous prenez un Tafelspitz, respectez l’ordre viennois : commencez par le bouillon clair en entrée, tartinez la moelle chaude sur le pain noir salé/poivré, puis passez à la viande avec l’Apfelkren.'
+    },
     officialUrl: 'https://www.plachutta-oper.at/',
     transitFromPrev: 'U4 Schönbrunn → Karlsplatz (~10 min) + 3 min à pied'
   },
@@ -985,7 +1368,8 @@ export const CAFES = [
     reservationUrl: 'https://cafecentral.wien/en/',
     bestDay: 'Dimanche 20 déc. (13h30–14h00)',
     walkFromHofburg: '4 min à pied depuis la Hofburg',
-    notes: 'Rouvert le 10 déc. 2026 après 9 mois de travaux. Éviter les gros plats chauds. Si la file dépasse 15–20 min, basculer sur un plan B.'
+    notes: 'Rouvert le 10 déc. 2026 après 9 mois de travaux. Éviter les gros plats chauds. Si la file dépasse 15–20 min, basculer sur un plan B.',
+    historyNote: 'Ouvert en 1876 sous les voûtes néo-Renaissance du Palais Ferstel (1860), ce fut le repaire de Freud, Stefan Zweig, Léon Trotski et Peter Altenberg.'
   },
   {
     id: 'cafe-landtmann',
@@ -1000,7 +1384,8 @@ export const CAFES = [
     reservationUrl: 'https://www.landtmann.at/en/',
     bestDay: 'Dimanche 20 déc. (à 2 min de Rathausplatz)',
     walkFromHofburg: '6 min à pied depuis la Hofburg',
-    notes: 'Excellent plan B chic juste avant d’entrer au marché de Noël de Rathausplatz.'
+    notes: 'Excellent plan B chic juste avant d’entrer au marché de Noël de Rathausplatz.',
+    historyNote: 'Fondé en 1873 sur la Ringstraße toute neuve : c’était le café favori de Sigmund Freud et de Gustav Mahler, et le lieu de rendez-vous des acteurs du Burgtheater voisin.'
   },
   {
     id: 'cafe-gerstner',
@@ -1015,7 +1400,8 @@ export const CAFES = [
     reservationUrl: 'https://www.gerstner-konditorei.at/en/',
     bestDay: 'Mardi 22 déc. (secteur Albertina / Opéra)',
     walkFromHofburg: '8 min à pied depuis la Hofburg',
-    notes: 'Ancien fournisseur de la Cour impériale ; superbe pause sucrée à deux pas de l’Opéra.'
+    notes: 'Ancien fournisseur de la Cour impériale ; superbe pause sucrée à deux pas de l’Opéra.',
+    historyNote: 'Maison fondée en 1847 et nommée fournisseur officiel de la Cour impériale (K.u.K. Hofzuckerbäcker) en 1873 ; son salon occupe les pièces d’apparat du Palais Todesco (1864).'
   },
   {
     id: 'cafe-museum',
@@ -1030,7 +1416,8 @@ export const CAFES = [
     reservationUrl: 'https://www.cafemuseum.at/en/',
     bestDay: 'Lundi 21 déc. (Karlskirche) ou Mardi 22 déc.',
     walkFromHofburg: '9 min à pied (à 2 min de Karlsplatz)',
-    notes: 'Position ultra pratique entre l’Opéra, Karlsplatz et le Naschmarkt.'
+    notes: 'Position ultra pratique entre l’Opéra, Karlsplatz et le Naschmarkt.',
+    historyNote: 'Inauguré en 1899 sur un dessin radicalement épuré d’Adolf Loos (surnommé « Café Nihilismus »), il réunissait Gustav Klimt, Egon Schiele, Oskar Kokoschka et les artistes de la Sécession.'
   },
   {
     id: 'cafe-schwarzenberg',
@@ -1045,7 +1432,8 @@ export const CAFES = [
     reservationUrl: 'https://www.cafe-schwarzenberg.at/',
     bestDay: 'Lundi 21 déc. (entre Belvédère et centre)',
     walkFromHofburg: '10 min à pied (à 5 min de Plachutta)',
-    notes: 'Beaucoup moins de file touristique que le Café Central, atmosphère authentique.'
+    notes: 'Beaucoup moins de file touristique que le Café Central, atmosphère authentique.',
+    historyNote: 'Ouvert en 1861, c’est le plus ancien café de la Ringstraße encore en activité ; son décor de boiseries et miroirs a survécu depuis l’ère de François-Joseph.'
   },
   {
     id: 'cafe-diglas',
@@ -1060,7 +1448,8 @@ export const CAFES = [
     reservationUrl: 'https://www.diglas.at/',
     bestDay: 'Dimanche 20 déc. (plan B à 3 min du Café Central)',
     walkFromHofburg: '6 min à pied (3 min depuis Café Central)',
-    notes: 'Meilleur repli si la file du Café Central est trop longue : pile sur le chemin de Rathausplatz.'
+    notes: 'Meilleur repli si la file du Café Central est trop longue : pile sur le chemin de Rathausplatz.',
+    historyNote: 'Installé dans la cour paisible du Schottenstift, l’abbaye bénédictine fondée en 1155 par des moines irlandais (appelés « Scoti » au Moyen Âge, d’où le nom de la rue).'
   },
   {
     id: 'cafe-braunerhof',
@@ -1075,7 +1464,8 @@ export const CAFES = [
     reservationUrl: 'https://www.braeunerhof.at/',
     bestDay: 'Dimanche 20 déc. (derrière la Hofburg)',
     walkFromHofburg: '2 min à pied depuis Josefsplatz',
-    notes: 'Tout proche de la sortie du Prunksaal, ambiance viennoise pur jus.'
+    notes: 'Tout proche de la sortie du Prunksaal, ambiance viennoise pur jus.',
+    historyNote: 'Fondé en 1921 dans la Stallburggasse (à deux pas des écuries impériales), ce café littéraire sans prétention était le QG de l’écrivain autrichien Thomas Bernhard.'
   },
   {
     id: 'cafe-hawelka',
@@ -1090,7 +1480,8 @@ export const CAFES = [
     reservationUrl: 'https://www.hawelka.at/',
     bestDay: 'Dimanche 20 déc. (entre Graben et Hofburg)',
     walkFromHofburg: '3 min à pied depuis la Hofburg',
-    notes: 'Parfait pour un café rapide ou un arrêt chaleureux en fin de journée.'
+    notes: 'Parfait pour un café rapide ou un arrêt chaleureux en fin de journée.',
+    historyNote: 'Ouvert en 1939 par Leopold et Josefine Hawelka, devenu après 1945 le bastion bohème des artistes et écrivains viennois — célèbre pour ses Buchteln chaudes sorties du four le soir.'
   },
   {
     id: 'cafe-demel',
@@ -1105,7 +1496,8 @@ export const CAFES = [
     reservationUrl: 'https://www.demel.com/',
     bestDay: 'Dimanche 20 déc. (sur Kohlmarkt)',
     walkFromHofburg: '1 min à pied devant la Michaelerplatz',
-    notes: 'Même si le salon est plein, le guichet Kaiserschmarrn à emporter permet d’en partager un tout chaud sur Kohlmarkt.'
+    notes: 'Même si le salon est plein, le guichet Kaiserschmarrn à emporter permet d’en partager un tout chaud sur Kohlmarkt.',
+    historyNote: 'Fondée en 1786 et installée au 14 Kohlmarkt depuis 1888, la confiserie Demel fournissait les desserts de la Hofburg (dont les violettes confites adorées par l’impératrice Sisi).'
   }
 ];
 
