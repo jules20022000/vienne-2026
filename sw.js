@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'vienne-2026-v6';
+const CACHE_VERSION = 'vienne-2026-v7';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 

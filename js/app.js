@@ -133,7 +133,7 @@ function applyTheme() {
   const isDark = getEffectiveIsDark();
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', isDark ? '#14100F' : '#FAF6EE');
+    themeMeta.setAttribute('content', isDark ? '#120F0E' : '#FAF6EE');
   }
 
   const toggleBtn = document.getElementById('btn-theme-toggle');
