@@ -2,7 +2,9 @@
   color-scheme: light dark;
 
   --header-height: 60px;
-  --tabbar-height: 68px;
+  --tabbar-height: 56px;
+  --top-chrome-height: calc(var(--header-height) + var(--tabbar-height));
+  --bottom-clearance: 68px;
   --map-toolbar-height: 56px;
   --shell-max-width: 560px;
 
@@ -215,20 +217,23 @@ a {
   flex-direction: column;
 }
 
-/* Fixed Top Header */
-.app-header {
+/* Sticky Top Chrome (Header + Primary Navigation) */
+.app-top-chrome {
   position: sticky;
   top: 0;
   z-index: 900;
+  background: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: calc(var(--header-height) + env(safe-area-inset-top));
-  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
-  background: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -347,7 +352,11 @@ a {
 /* Main Content */
 .app-main {
   flex: 1 1 auto;
-  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 22px);
+  padding-bottom: calc(var(--bottom-clearance) + env(safe-area-inset-bottom));
+}
+
+.app-main:has(> .tab-view--map:not([hidden])) {
+  padding-bottom: 0;
 }
 
 .tab-view {
@@ -364,51 +373,62 @@ a {
   flex-direction: column;
 }
 
-/* Fixed Bottom Navigation */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: var(--shell-max-width);
-  z-index: 900;
+/* Top Navigation Bar (directly below header) */
+.top-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  min-height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
-  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  height: var(--tabbar-height);
+  padding: 5px 10px 6px;
   background: var(--bg-tabbar);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .nav-tab {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 50px;
-  border: 0;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 600;
-  border-radius: 13px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  border-radius: 11px;
   cursor: pointer;
-  padding: 4px 2px;
-  transition: color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  padding: 3px 2px;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.nav-tab svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.nav-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .nav-tab:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .nav-tab.is-active {
   color: var(--accent-burgundy);
   background: var(--accent-burgundy-soft);
+  border-color: var(--border-strong);
+  font-weight: 700;
 }
 
 /* Section Headers & Cards */
@@ -973,7 +993,7 @@ a {
 /* Itinerary Tab — Balanced 5-column Day Pills (Zero Clipping on 390px) */
 .day-pills-bar {
   position: sticky;
-  top: calc(var(--header-height) + env(safe-area-inset-top));
+  top: calc(var(--top-chrome-height) + env(safe-area-inset-top));
   z-index: 800;
   margin: -16px -14px 14px;
   padding: 8px 10px;
@@ -1097,6 +1117,7 @@ a {
   border-radius: var(--radius-lg);
   padding: 15px;
   box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--top-chrome-height) + 72px + env(safe-area-inset-top));
 }
 
 .step-card--alert {
@@ -1444,9 +1465,10 @@ details.accordion--history-sheet .history-body {
 
 /* Map Tab — Full-Width 5-Filter Grid + Floating Locate Button */
 .map-toolbar {
-  display: block;
-  min-height: var(--map-toolbar-height);
-  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  height: var(--map-toolbar-height);
+  padding: 5px 10px 6px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1495,9 +1517,14 @@ details.accordion--history-sheet .history-body {
 
 .map-container {
   width: 100%;
-  height: calc(100dvh - var(--header-height) - var(--tabbar-height) - var(--map-toolbar-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  height: calc(100dvh - var(--top-chrome-height) - var(--map-toolbar-height) - env(safe-area-inset-top));
   min-height: 360px;
   background: var(--bg-surface-soft);
+}
+
+.map-container .leaflet-bottom.leaflet-right {
+  right: auto;
+  left: 0;
 }
 
 .locate-fab {
@@ -1545,9 +1572,9 @@ details.accordion--history-sheet .history-body {
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: 12px;
+  bottom: calc(var(--bottom-clearance) + env(safe-area-inset-bottom));
   z-index: 700;
-  max-height: calc(100% - 24px);
+  max-height: calc(100% - var(--bottom-clearance) - env(safe-area-inset-bottom) - 16px);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--bg-surface);
@@ -1821,7 +1848,7 @@ dialog.modal::backdrop {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 12px);
+  bottom: calc(var(--bottom-clearance) + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 950;
   padding: 10px 16px;
