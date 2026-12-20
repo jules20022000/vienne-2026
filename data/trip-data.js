@@ -59,6 +59,20 @@ export const TRIP_META = {
 
 export const RESERVATIONS = [
   {
+    id: 'res-sisi',
+    title: 'Musée Sisi & Appartements impériaux (Hofburg)',
+    date: 'Mar. 22 déc. 2026',
+    time: '16h15 – 16h30',
+    status: 'pending',
+    statusLabel: 'À finaliser (16h15–16h30)',
+    detail: '2 adultes — Billet horodaté (Sisi + Appartements impériaux, fermeture 17h30)',
+    price: '54 € (27 € / pers.)',
+    address: 'Michaelerkuppel, 1010 Wien',
+    placeId: 'sisi-museum',
+    reference: 'sisimuseum-hofburg.at / imperialtickets.com',
+    tips: 'Sortir de Schönbrunn vers 15h35–15h40 pour prendre le U4 (Karlsplatz) + 12 min à pied. Après 17h30, 10 min à pied vers Plachutta (18h30).'
+  },
+  {
     id: 'res-belvedere',
     title: 'Belvédère Supérieur (Oberes Belvedere)',
     date: 'Lun. 21 déc. 2026',
@@ -84,7 +98,7 @@ export const RESERVATIONS = [
     address: 'Schönbrunner Schloßstraße 47, 1130 Wien',
     placeId: 'schonbrunn',
     reference: 'Créneau entrée 14h30 – 14h45',
-    tips: 'Voir d’abord le parc et la Gloriette de jour à 13h55, entrer à 14h30 (~1h15) puis sortir à 15h45 sur le marché illuminé.'
+    tips: 'Voir le marché et le parc de jour à 13h00–14h20, entrer à 14h30 et sortir vers 15h35–15h40 pour filer en U4 vers le Musée Sisi (16h15).'
   },
   {
     id: 'res-plachutta',
@@ -652,11 +666,11 @@ export const PLACES = {
   },
   albertina: {
     id: 'albertina',
-    name: 'Musée Albertina',
+    name: 'Musée Albertina (optionnel)',
     shortName: 'Albertina',
     category: 'museum',
-    day: 'tue-22',
-    order: 1,
+    day: 'optional',
+    order: null,
     address: 'Albertinaplatz 1, 1010 Wien',
     lat: 48.2047,
     lng: 16.3683,
@@ -697,18 +711,18 @@ export const PLACES = {
     shortName: 'Staatsoper',
     category: 'monument',
     day: 'tue-22',
-    order: 2,
+    order: 1,
     address: 'Opernring 2, 1010 Wien',
     lat: 48.2031,
     lng: 16.3689,
-    hours: 'Extérieur 24h/24 · Visites guidées selon planning',
-    price: 'Extérieur gratuit · Visite guidée ~18 € (optionnelle)',
-    bookingStatus: 'optional',
-    bookingDetail: 'Extérieur / foyer (~15 min) ou visite guidée (~40 min)',
-    duration: '20 – 40 min',
-    summary: 'L’une des scènes lyriques les plus célèbres au monde, juste en face de l’Albertina : façade néo-Renaissance, loggia et arcades sur le Ring.',
-    tips: 'Avec le créneau Schönbrunn à 14h30, privilégier l’extérieur pour garder une marge confortable avant le U4 de 13h30.',
-    highlights: ['Façade néo-Renaissance & loggia', 'Juste en face de l’Albertina', 'À 2 min du métro U4 Karlsplatz'],
+    hours: 'Extérieur 24h/24 (visites guidées indisponibles)',
+    price: 'Extérieur gratuit',
+    bookingStatus: 'free',
+    bookingDetail: 'Façade extérieure uniquement — visites guidées non disponibles',
+    duration: '15 – 20 min',
+    summary: 'L’une des scènes lyriques les plus célèbres au monde : façade néo-Renaissance, loggia et arcades sur le Ring (extérieur uniquement).',
+    tips: 'Admirer la façade et les cinq arcades de la loggia puis filer prendre un café viennois au chaud avant le déjeuner.',
+    highlights: ['Façade néo-Renaissance & loggia', 'Photo depuis Albertinaplatz', 'À 2 min du métro U4 Karlsplatz'],
     history: {
       title: 'Histoire · Wiener Staatsoper (Opéra d’État)',
       era: '1869 & 1955 · Drame des architectes & renaissance',
@@ -734,7 +748,7 @@ export const PLACES = {
       lookFor: 'Observez les cinq grandes arcades de la loggia donnant sur l’Opernring : elles font partie des éléments originaux de 1869 qui ont miraculeusement survécu au bombardement de 1945.'
     },
     officialUrl: 'https://www.wiener-staatsoper.at/',
-    transitFromPrev: '1 min à pied en descendant de l’Albertina'
+    transitFromPrev: 'U1 Hauptbahnhof → Karlsplatz (5 min) + 3 min à pied'
   },
   bitzinger: {
     id: 'bitzinger',
@@ -742,7 +756,7 @@ export const PLACES = {
     shortName: 'Bitzinger',
     category: 'food',
     day: 'tue-22',
-    order: 3,
+    order: 2,
     address: 'Albertinaplatz 1, 1010 Wien',
     lat: 48.2041,
     lng: 16.3686,
@@ -818,10 +832,10 @@ export const PLACES = {
     hours: 'Parc ouvert dès 06h30 (lumière optimale avant 14h30)',
     price: 'Accès parc gratuit',
     bookingStatus: 'free',
-    bookingDetail: 'À faire à 13h55 AVANT le château (il fera nuit à 15h45)',
-    duration: '30 min (13h55–14h25)',
+    bookingDetail: 'À faire à 13h45 AVANT le château',
+    duration: '35 min (13h45–14h20)',
     summary: 'Grand parterre à la française, fontaine de Neptune et perspective impériale sur la Gloriette. Indispensable de jour avant le coucher du soleil.',
-    tips: 'Rester sur le grand parterre et devant la fontaine de Neptune pour revenir sans courir à l’entrée à 14h25.',
+    tips: 'Rester sur le grand parterre et devant la fontaine de Neptune pour revenir sans courir à l’entrée à 14h20.',
     highlights: ['Vue dégagée sur la Gloriette', 'Fontaine de Neptune', 'Lumière d’hiver avant 14h30'],
     history: {
       title: 'Histoire · Parc impérial, Fontaine de Neptune & Gloriette',
@@ -844,7 +858,7 @@ export const PLACES = {
       lookFor: 'Depuis le pied de la Fontaine de Neptune, retournez-vous vers le château : l’axe central a été tracé pour encadrer parfaitement la façade jaune entre les deux allées de statues mythologiques.'
     },
     officialUrl: 'https://www.schoenbrunn.at/',
-    transitFromPrev: 'U4 Karlsplatz → Schönbrunn (~10 min) + 10 min à pied'
+    transitFromPrev: '3 min à pied depuis la cour d’honneur (marché)'
   },
   schonbrunn: {
     id: 'schonbrunn',
@@ -860,9 +874,9 @@ export const PLACES = {
     price: '84 € TTC pour 2 (42 € / pers., payé)',
     bookingStatus: 'confirmed',
     bookingDetail: 'Palace Ticket confirmé (2 adultes) — entrée 14h30–14h45',
-    duration: '1h15 (14h30–15h45)',
+    duration: '1h05 (14h30–15h35)',
     summary: 'Résidence d’été des Habsbourg : parcours complet des 40 salles d’apparat (François-Joseph, Sisi, Grande Galerie, salon des Millions) avec audioguide français.',
-    tips: 'Avoir les billets QR prêts sur iPhone à l’entrée principale entre 14h30 et 14h45.',
+    tips: 'Sortir vers 15h35–15h40 (rythme soutenu) pour prendre le U4 vers Karlsplatz et rejoindre le Musée Sisi à 16h15.',
     highlights: ['40 salles impériales (Palace Ticket)', 'Grande Galerie des réceptions', 'Audioguide français inclus'],
     history: {
       title: 'Histoire · Le Château de Schönbrunn & les Habsbourg',
@@ -897,18 +911,18 @@ export const PLACES = {
     shortName: 'Marché Schönbrunn',
     category: 'market',
     day: 'tue-22',
-    order: 6,
+    order: 3,
     address: 'Ehrenhof, Schloß Schönbrunn, 1130 Wien',
     lat: 48.1856,
     lng: 16.3122,
     hours: '10h00–21h00',
     price: 'Entrée gratuite',
     bookingStatus: 'free',
-    bookingDetail: 'Illuminé dès 16h00 juste à la sortie du château',
-    duration: '1h30 – 1h45 (15h45–17h30)',
-    summary: 'Cour d’honneur impériale illuminée devant le château jaune Marie-Thérèse : sapin monumental, concerts de Noël, artisanat raffiné et tasses collector.',
-    tips: 'Rejoindre la station U4 Schönbrunn vers 17h45 pour arriver serein chez Plachutta à 18h30.',
-    highlights: ['Cour d’honneur illuminée à la nuit tombée', 'Grand sapin impérial', 'Tasses collector Schönbrunn'],
+    bookingDetail: 'De jour avant le parc et le château (ouvert dès 10h00)',
+    duration: '45 min (13h00–13h45)',
+    summary: 'Cour d’honneur impériale devant le château jaune Marie-Thérèse : sapin monumental, artisanat raffiné et tasses collector.',
+    tips: 'Visite avancée de jour avant le château afin d’enchaîner Schönbrunn (14h30) → Musée Sisi (16h15) → Plachutta (18h30).',
+    highlights: ['Cour d’honneur devant le château', 'Grand sapin impérial', 'Tasses collector Schönbrunn'],
     history: {
       title: 'Histoire · L’Ehrenhof (Cour d’honneur)',
       era: 'XVIIIe s. · Protocole impérial & Avent',
@@ -923,10 +937,31 @@ export const PLACES = {
           text: 'Créé en 1994 dans ce décor baroque, ce marché met à l’honneur l’artisanat traditionnel autrichien (verre soufflé, bois tourné, céramique) et se prolonge après Noël en marché du Nouvel An.'
         }
       ],
-      lookFor: 'À la tombée de la nuit (dès 16h), reculez vers le grand portail d’entrée pour embrasser d’un seul regard le sapin illuminé et toute la façade jaune du château.'
+      lookFor: 'Reculez vers le grand portail d’entrée pour embrasser d’un seul regard le grand sapin et toute la façade jaune du château.'
     },
     officialUrl: 'https://www.weihnachtsmarkt-schoenbrunn.at/',
-    transitFromPrev: 'Directement dans la cour à la sortie du château'
+    transitFromPrev: 'U4 Karlsplatz → Schönbrunn (~10 min) + 10 min à pied'
+  },
+  'sisi-museum': {
+    id: 'sisi-museum',
+    name: 'Musée Sisi & Appartements impériaux',
+    shortName: 'Musée Sisi',
+    category: 'museum',
+    day: 'tue-22',
+    order: 6,
+    address: 'Michaelerkuppel, 1010 Wien',
+    lat: 48.2066,
+    lng: 16.3659,
+    hours: 'Mar. 09h00–17h30 (créneau 16h15–16h30)',
+    price: '27 € / pers. (54 € pour 2)',
+    bookingStatus: 'pending',
+    bookingDetail: 'Créneau choisi : 16h15–16h30 (fermeture du musée à 17h30)',
+    duration: '1h15 (16h15–17h30)',
+    summary: 'Parcours complet au cœur de la Hofburg dédié à la vie d’Élisabeth d’Autriche (Sisi) et aux appartements impériaux de François-Joseph.',
+    tips: 'Sortir de Schönbrunn vers 15h35–15h40 → U4 Karlsplatz (~10 min) + 12 min à pied. Après la fermeture à 17h30, 10 min à pied jusqu’à Plachutta (18h30).',
+    highlights: ['Objets personnels & portrait de Sisi', 'Appartements impériaux de François-Joseph', 'Argenterie impériale (option rapide ~20 min)'],
+    officialUrl: 'https://www.sisimuseum-hofburg.at/',
+    transitFromPrev: 'U4 Schönbrunn → Karlsplatz (~10 min) + 12 min à pied'
   },
   plachutta: {
     id: 'plachutta',
@@ -967,7 +1002,7 @@ export const PLACES = {
       lookFor: 'Si vous prenez un Tafelspitz, respectez l’ordre viennois : commencez par le bouillon clair en entrée, tartinez la moelle chaude sur le pain noir salé/poivré, puis passez à la viande avec l’Apfelkren.'
     },
     officialUrl: 'https://www.plachutta-oper.at/',
-    transitFromPrev: 'U4 Schönbrunn → Karlsplatz (~10 min) + 3 min à pied'
+    transitFromPrev: '10 min à pied depuis la Hofburg (Musée Sisi)'
   },
   'val1-stop': {
     id: 'val1-stop',
@@ -1085,12 +1120,12 @@ export const DAYS = [
         placeId: 'hofburg',
         time: '11h30',
         endTime: '13h15',
-        title: 'Hofburg : cours impériales & choix visite',
-        badge: 'Choix rapide',
-        badgeType: 'option',
+        title: 'Hofburg : cours impériales & Bibliothèque nationale',
+        badge: 'Fait · Prunksaal',
+        badgeType: 'confirmed',
         transitNote: '2 min à pied au bout de Kohlmarkt',
-        description: 'Traversée des cours impériales (In der Burg, Heldenplatz, Josefsplatz) + choix sur place : Prunksaal (10 €, ouvert dim. 9h–18h sans résa) ou Musée Sisi (27 €, créneau fixe).',
-        tips: 'Le Prunksaal offre le meilleur rapport beauté / prix / liberté le dimanche sans contrainte d’horaire.',
+        description: 'Traversée des cours impériales (In der Burg, Heldenplatz, Josefsplatz) et visite de la Bibliothèque nationale (Prunksaal). Le Musée Sisi est décalé à mardi 22 déc. (16h15–16h30).',
+        tips: 'Musée Sisi déplacé à mardi 22 déc. à 16h15–16h30 (entre Schönbrunn et Plachutta).',
         options: 'hofburg-choice'
       },
       {
@@ -1203,87 +1238,87 @@ export const DAYS = [
     label: 'Mardi 22 déc.',
     shortLabel: 'Mar 22',
     dateLabel: '22 déc.',
-    title: 'Albertina, Schönbrunn (14h30) & Plachutta',
+    title: 'Opéra, Schönbrunn (14h30), Musée Sisi (16h15) & Plachutta',
     themeColor: '#1E4D7B',
-    summary: 'Journée inversée autour de Schönbrunn (14h30) : Albertina dès 10h, Opéra + déjeuner centre, parc de jour, château à 14h30, marché illuminé et dîner confirmé chez Plachutta.',
-    transitSummary: 'U1 (5 min) → U4 Schönbrunn (10 min) → U4 + U1 retour',
+    summary: 'Matinée sans Albertina : façade de l’Opéra et déjeuner centre, marché et parc de Schönbrunn de jour, château à 14h30 (sortie 15h35), Musée Sisi à 16h15 et dîner confirmé chez Plachutta (18h30).',
+    transitSummary: 'U1 (5 min) → U4 Schönbrunn (10 min) → U4 + marche Hofburg → 10 min à pied',
     steps: [
-      {
-        id: 'tue-albertina',
-        placeId: 'albertina',
-        time: '10h00',
-        endTime: '11h50',
-        title: 'Musée Albertina dès l’ouverture',
-        badge: 'Sans résa · ~20,90 €',
-        badgeType: 'recommended',
-        transitNote: 'U1 direct Hauptbahnhof → Karlsplatz (5 min) + 4 min à pied',
-        description: 'Visite dès 10h00 (ouvert 10h–18h) des appartements d’apparat et de la collection Monet à Picasso sans file d’attente.',
-        tips: 'Billets aux caisses dès l’ouverture ou sur mobile le matin même.',
-        options: null
-      },
       {
         id: 'tue-opera-lunch',
         placeId: 'staatsoper',
-        time: '12h00',
-        endTime: '12h30',
-        title: 'Wiener Staatsoper (Opéra d’État)',
-        badge: 'Choix rapide',
-        badgeType: 'option',
-        transitNote: '1 min à pied juste en face de l’Albertina',
-        description: 'Découverte de la façade néo-Renaissance et des arcades de l’Opéra, ou visite guidée (~18 €) uniquement si un créneau court correspond.',
-        tips: 'Objectif clé : être dans le métro U4 à Karlsplatz à 13h30 pour voir le parc de Schönbrunn de jour.',
-        options: 'tue-opera-choice'
+        time: '11h00',
+        endTime: '11h20',
+        title: 'Wiener Staatsoper (façade extérieure)',
+        badge: 'Extérieur uniquement',
+        badgeType: 'free',
+        transitNote: 'U1 direct Hauptbahnhof → Karlsplatz (5 min) + 3 min à pied',
+        description: 'Matinée détendue (sans Albertina). Découverte de la façade néo-Renaissance et des cinq arcades de la loggia (les visites guidées ne sont pas disponibles).',
+        tips: 'Belle vue d’ensemble depuis le parvis et la terrasse surélevée d’Albertinaplatz.',
+        options: null
       },
       {
         id: 'tue-bitzinger',
         placeId: 'bitzinger',
-        time: '12h30',
-        endTime: '13h20',
-        title: 'Déjeuner rapide centre : Bitzinger ou Café Mozart',
+        time: '11h25',
+        endTime: '12h20',
+        title: 'Déjeuner centre : Bitzinger, Café Mozart ou boulangeries',
         badge: 'Choix rapide',
         badgeType: 'option',
         transitNote: '1 min à pied sur Albertinaplatz',
-        description: 'Déjeuner efficace juste devant l’Albertina : Käsekrainer chaude chez Bitzinger Würstelstand ou alternative assise au chaud au Café Mozart.',
-        tips: 'Station U4 Karlsplatz à 2 min à pied : départ à 13h30 direction Hütteldorf.',
+        description: 'Déjeuner tranquille avant le métro : Käsekrainer chaude chez Bitzinger, pause assise au Café Mozart ou boulangeries vers Karlsplatz.',
+        tips: 'Départ métro U4 Karlsplatz (direction Hütteldorf) à 12h30 pour voir le marché et le parc de Schönbrunn de jour.',
         options: 'tue-lunch-choice'
+      },
+      {
+        id: 'tue-schonbrunn-market',
+        placeId: 'schonbrunn-market',
+        time: '13h00',
+        endTime: '13h45',
+        title: 'Marché de Noël de Schönbrunn (de jour)',
+        badge: 'Ouvert dès 10h00',
+        badgeType: 'free',
+        transitNote: 'U4 Karlsplatz → Schönbrunn (~10 min) + 10 min à pied',
+        description: 'Balade dans la cour d’honneur avant le château (grand sapin, artisanat, vin chaud) car on file directement au Musée Sisi à la sortie.',
+        tips: 'Partir vers le grand parterre du parc à 13h45.',
+        options: null
       },
       {
         id: 'tue-schonbrunn-park',
         placeId: 'schonbrunn-park',
-        time: '13h55',
-        endTime: '14h25',
-        title: 'Parc de Schönbrunn & vue Gloriette de jour',
+        time: '13h45',
+        endTime: '14h20',
+        title: 'Parc de Schönbrunn & vue Gloriette (de jour)',
         badge: 'Accès libre',
         badgeType: 'free',
-        transitNote: 'Métro U4 Karlsplatz → Schönbrunn (~10 min) + 10 min à pied',
+        transitNote: '3 min à pied depuis la cour d’honneur',
         description: 'Balade sur le grand parterre et devant la fontaine de Neptune pour profiter de la vue sur la Gloriette avant la tombée de la nuit.',
-        tips: 'Revenir vers la cour d’entrée à 14h20 pour le créneau strict de 14h30.',
+        tips: 'Revenir vers l’entrée principale à 14h20 pour le créneau strict de 14h30.',
         options: null
       },
       {
         id: 'tue-schonbrunn',
         placeId: 'schonbrunn',
         time: '14h30',
-        endTime: '15h45',
+        endTime: '15h35',
         title: 'Château de Schönbrunn (Palace Ticket)',
         badge: 'Confirmé · 84 € TTC',
         badgeType: 'confirmed',
-        transitNote: 'Créneau entrée 14h30 – 14h45 (~1h15 de visite)',
+        transitNote: 'Créneau entrée 14h30 – 14h45 (~1h05 rythme soutenu)',
         description: 'Visite impériale des 40 salles (Palace Ticket confirmé, 2 adultes, 42 €/pers.) avec audioguide français inclus.',
-        tips: 'Sortie prévue vers 15h45, juste au moment où les illuminations s’allument dehors.',
+        tips: 'IMPORTANT : sortir vers 15h35–15h40 pour prendre le U4 à Schönbrunn → Karlsplatz (~10 min) + 12 min à pied vers la Hofburg.',
         options: null
       },
       {
-        id: 'tue-schonbrunn-market',
-        placeId: 'schonbrunn-market',
-        time: '15h45',
+        id: 'tue-sisi',
+        placeId: 'sisi-museum',
+        time: '16h15',
         endTime: '17h30',
-        title: 'Marché de Noël de Schönbrunn illuminé',
-        badge: '10h–21h · Nuit dès 16h',
-        badgeType: 'recommended',
-        transitNote: 'Directement dans la cour d’honneur à la sortie',
-        description: 'Marché impérial illuminé devant le château : grand sapin, chorales, vin chaud et artisanat autrichien.',
-        tips: 'Reprendre le métro U4 (Schönbrunn → Karlsplatz) à 17h45 pour arriver tranquille au restaurant.',
+        title: 'Musée Sisi & Appartements impériaux (Hofburg)',
+        badge: 'Créneau 16h15–16h30',
+        badgeType: 'alert',
+        transitNote: 'U4 Schönbrunn → Karlsplatz (~10 min) + 12 min à pied',
+        description: 'Visite décalée depuis dimanche (54 € pour 2) : Musée Sisi et appartements impériaux jusqu’à la fermeture à 17h30 (~1h–1h15).',
+        tips: 'Dernière entrée à 16h30. Après la fermeture à 17h30, ~50 min tranquilles avant le dîner (10 min à pied vers Plachutta).',
         options: null
       },
       {
@@ -1294,7 +1329,7 @@ export const DAYS = [
         title: 'Dîner chez Plachuttas Gasthaus zur Oper',
         badge: 'Confirmé · 18h30–20h00',
         badgeType: 'confirmed',
-        transitNote: 'U4 Schönbrunn → Karlsplatz (~10 min) + 3 min à pied',
+        transitNote: '10 min à pied depuis la Hofburg (via Kohlmarkt / Opéra)',
         description: 'Dernier dîner viennois confirmé (18h30–20h00, 2 pers.) : Wiener Schnitzel de veau et Tafelspitz.',
         tips: 'À 20h05, U1 Karlsplatz → Hauptbahnhof (3 min) : retour à l’hôtel ~20h20 avant le réveil à 4h15.',
         options: null
@@ -1574,36 +1609,6 @@ export const QUICK_OPTIONS = [
     ]
   },
   {
-    id: 'tue-opera-choice',
-    dayId: 'tue-22',
-    title: 'Wiener Staatsoper (mardi 12h00)',
-    subtitle: 'Selon le temps disponible avant le départ U4 à 13h30',
-    choices: [
-      {
-        id: 'opera-ext',
-        label: 'Façade, loggia & hall extérieur',
-        badge: 'Recommandé · Zéro stress',
-        price: 'Gratuit',
-        duration: '15–20 min',
-        booking: 'Accès libre',
-        summary: 'Admirer l’Opéra depuis la terrasse de l’Albertina et le parvis, puis déjeuner tranquillement avant Schönbrunn.',
-        placeId: 'staatsoper',
-        url: 'https://www.wiener-staatsoper.at/'
-      },
-      {
-        id: 'opera-tour',
-        label: 'Visite guidée intérieure',
-        badge: 'Optionnel · Selon horaire',
-        price: '~18 € / pers.',
-        duration: '40 min',
-        booking: 'Horaires du jour sur wiener-staatsoper.at',
-        summary: 'Escalier d’honneur, salon de thé et grande salle si un créneau de midi s’insère avant 13h00.',
-        placeId: 'staatsoper',
-        url: 'https://www.wiener-staatsoper.at/en/your-visit/guided-tours/'
-      }
-    ]
-  },
-  {
     id: 'tue-lunch-choice',
     dayId: 'tue-22',
     title: 'Déjeuner rapide mardi centre (12h30)',
@@ -1743,7 +1748,7 @@ export const CHECKLIST_ITEMS = [
   {
     id: 'chk-tickets',
     category: 'Billets & Réservations',
-    label: 'QR codes Belvédère (lun. 12h15) & Schönbrunn (mar. 14h30)',
+    label: 'QR codes Belvédère (lun. 12h15), Schönbrunn (mar. 14h30) & Musée Sisi (mar. 16h15)',
     detail: 'Enregistrer les PDF hors-ligne dans Fichiers sur les deux iPhones.',
     defaultDone: false
   },
