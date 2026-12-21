@@ -2,7 +2,7 @@
  * Contrôleur de carte Leaflet pour le guide mobile Vienne 2026.
  * Gère les tuiles OpenStreetMap (clair/sombre chaleureux via filtre CSS),
  * marqueurs divIcon lisibles au centre-ville, sélection au premier plan,
- * cadrage au-dessus de la fiche basse, tracés journaliers, popups GPS et géolocalisation.
+ * cadrage au-dessus de la fiche basse, tracés journaliers et géolocalisation.
  */
 
 const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -13,18 +13,18 @@ const TILE_ATTRIBUTION =
 const VIENNA_CENTER = [48.2015, 16.3715];
 const VIENNA_DEFAULT_ZOOM = 13;
 
-const FIT_PADDING_TOP_LEFT = [32, 32];
-const FIT_PADDING_BOTTOM_RIGHT = [32, 160];
+const FIT_PADDING_TOP_LEFT = [32, 84];
+const FIT_PADDING_BOTTOM_RIGHT = [64, 48];
 const POPUP_PAN_TOP_LEFT = [24, 24];
 const POPUP_PAN_BOTTOM_RIGHT = [24, 168];
 
 const DAY_COLORS = {
-  hotel: '#8C1D2F',
-  'sun-20': '#8C1D2F',
-  'mon-21': '#1F5E4B',
-  'tue-22': '#1E4D7B',
-  cafes: '#9A5B13',
-  default: '#5C5248',
+  hotel: '#13203A',
+  'sun-20': '#C2182B',
+  'mon-21': '#0B7350',
+  'tue-22': '#2347B0',
+  cafes: '#9A5B00',
+  default: '#5F6B7A',
 };
 
 const ROUTE_DAYS = ['sun-20', 'mon-21', 'tue-22'];
@@ -78,52 +78,48 @@ function injectMapStyles() {
   style.id = STYLE_ELEMENT_ID;
   style.textContent = `
     .vm-container.leaflet-container {
-      background: #EFEAE0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: #DCE4EE;
+      font-family: inherit;
+    }
+
+    .vm-container .leaflet-tile-pane {
+      filter: saturate(0.6);
     }
 
     .vm-dark.leaflet-container {
-      background: #191614;
+      background: #0D1528;
     }
 
     .vm-dark .leaflet-tile-pane {
-      filter: invert(94%) hue-rotate(188deg) saturate(46%) sepia(14%) brightness(88%) contrast(92%);
+      filter: invert(1) hue-rotate(180deg) saturate(0.45) brightness(0.95) contrast(0.85);
+      opacity: 0.85;
     }
 
     .vm-container .leaflet-bar {
-      border: 1px solid rgba(36, 28, 24, 0.14);
+      border: 0;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(24, 16, 14, 0.16);
+      box-shadow: 0 2px 8px rgba(19, 32, 58, 0.22);
     }
 
-    .vm-container .leaflet-bar a {
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      background: rgba(255, 251, 244, 0.94);
-      color: #2A201B;
-      border-bottom-color: rgba(36, 28, 24, 0.12);
+    .vm-container .leaflet-bar a,
+    .vm-container .leaflet-bar a:hover {
+      width: 46px;
+      height: 46px;
+      line-height: 46px;
+      background: var(--surface);
+      color: var(--ink);
+      border-bottom-color: var(--line);
     }
 
-    .vm-dark .leaflet-bar {
-      border-color: rgba(255, 244, 224, 0.16);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    .vm-container .leaflet-control-attribution {
+      background: var(--surface);
+      color: var(--ink-2);
+      opacity: 0.85;
     }
 
-    .vm-dark .leaflet-bar a {
-      background: rgba(34, 29, 26, 0.92);
-      color: #F4ECE2;
-      border-bottom-color: rgba(255, 244, 224, 0.12);
-    }
-
-    .vm-dark .leaflet-control-attribution {
-      background: rgba(25, 22, 20, 0.78);
-      color: rgba(244, 236, 226, 0.72);
-    }
-
-    .vm-dark .leaflet-control-attribution a {
-      color: #E2BE6F;
+    .vm-container .leaflet-control-attribution a {
+      color: var(--accent);
     }
 
     .vm-div-icon {
@@ -148,39 +144,39 @@ function injectMapStyles() {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-      font-size: 11.5px;
+      font-family: var(--font-sign);
+      font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1;
-      color: #FFFDF9;
-      border: 2px solid #FFFDF9;
-      box-shadow: 0 2px 6px rgba(24, 16, 14, 0.34), 0 0 0 1px rgba(24, 16, 14, 0.08);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(19, 32, 58, 0.34), 0 0 0 1px rgba(19, 32, 58, 0.08);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
     .vm-dark .vm-pin {
-      border-color: #1C1715;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 244, 224, 0.24);
+      border-color: #0D1528;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.24);
     }
 
     .vm-pin--hotel {
       width: 29px;
       height: 29px;
       font-size: 13px;
-      background: linear-gradient(135deg, #982135 0%, #631120 100%);
-      border: 2px solid #DFBA69;
-      color: #FFF8EA;
-      box-shadow: 0 3px 10px rgba(105, 18, 33, 0.44), 0 0 0 1px rgba(255, 251, 244, 0.85);
+      background: #13203A;
+      border: 2px solid #FFC65C;
+      color: #FFC65C;
+      box-shadow: 0 3px 10px rgba(19, 32, 58, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.85);
     }
 
     .vm-dark .vm-pin--hotel {
-      border-color: #E5C16E;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 193, 110, 0.35);
+      border-color: #FFC65C;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 198, 92, 0.35);
     }
 
     .vm-pin--cafe {
-      background: #9A5B13;
+      background: #9A5B00;
     }
 
     .vm-pin-svg {
@@ -190,11 +186,11 @@ function injectMapStyles() {
 
     .vm-hit.is-selected .vm-pin {
       transform: scale(1.2);
-      box-shadow: 0 0 0 2.5px #FFFDF9, 0 0 0 5px #D4A94B, 0 4px 14px rgba(24, 16, 14, 0.42);
+      box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 5px #FFC65C, 0 4px 14px rgba(19, 32, 58, 0.42);
     }
 
     .vm-dark .vm-hit.is-selected .vm-pin {
-      box-shadow: 0 0 0 2.5px #1C1715, 0 0 0 5px #E5C16E, 0 4px 16px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 2.5px #0D1528, 0 0 0 5px #FFC65C, 0 4px 16px rgba(0, 0, 0, 0.7);
     }
 
     .vm-hit.is-pulsing::after {
@@ -202,7 +198,7 @@ function injectMapStyles() {
       position: absolute;
       inset: 1px;
       border-radius: 999px;
-      border: 2.5px solid #D9B15F;
+      border: 2.5px solid #FFC65C;
       animation: vm-pulse-ring 1.15s ease-out infinite;
       pointer-events: none;
     }
@@ -272,78 +268,16 @@ function injectMapStyles() {
       background: #FFFBF4;
     }
 
-    .vm-popup .leaflet-popup-content {
-      margin: 12px 14px;
-      min-width: 195px;
-      max-width: 245px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    }
-
-    .vm-dark .vm-popup .leaflet-popup-content-wrapper {
-      background: #221D1A;
-      color: #F6EFE6;
-      border: 1px solid rgba(226, 190, 111, 0.22);
-    }
-
-    .vm-dark .vm-popup .leaflet-popup-tip {
-      background: #221D1A;
-    }
-
-    .vm-dark .vm-popup .leaflet-popup-close-button {
-      color: rgba(246, 239, 230, 0.72);
+    .vm-container .leaflet-popup-content-wrapper,
+    .vm-container .leaflet-popup-tip {
+      background: var(--surface);
+      color: var(--ink);
     }
 
     .vm-popup-title {
-      margin: 0 0 4px;
+      margin: 0;
       font-size: 14px;
-      font-weight: 700;
-      line-height: 1.25;
-      padding-right: 12px;
-    }
-
-    .vm-popup-meta {
-      margin: 0 0 10px;
-      font-size: 12px;
-      line-height: 1.35;
-      opacity: 0.82;
-    }
-
-    .vm-popup-actions {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .vm-popup-link {
-      flex: 1 1 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 34px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 12px;
       font-weight: 600;
-      text-decoration: none;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .vm-popup-link--apple {
-      background: #8C1D2F;
-      color: #FFFDF9 !important;
-    }
-
-    .vm-popup-link--google {
-      background: rgba(140, 29, 47, 0.1);
-      color: #8C1D2F !important;
-      border: 1px solid rgba(140, 29, 47, 0.25);
-    }
-
-    .vm-dark .vm-popup-link--google {
-      background: rgba(217, 177, 95, 0.16);
-      color: #F2D28B !important;
-      border-color: rgba(217, 177, 95, 0.34);
     }
 
     .vm-fallback {
@@ -357,8 +291,8 @@ function injectMapStyles() {
       padding: 20px;
       box-sizing: border-box;
       border-radius: 16px;
-      background: rgba(140, 29, 47, 0.06);
-      border: 1px dashed rgba(140, 29, 47, 0.28);
+      background: var(--surface);
+      
       color: inherit;
       gap: 10px;
     }
@@ -395,8 +329,8 @@ function injectMapStyles() {
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      background: #8C1D2F;
-      color: #FFFDF9;
+      background: var(--accent);
+      color: var(--page);
     }
 
     .vm-fallback-btn--secondary {
@@ -467,6 +401,7 @@ export class ViennaMapController {
     this.focusMoveHandler = null;
     this.focusRevealTimer = null;
     this.initialized = false;
+    this.bottomInset = 0; // hauteur de la fiche ouverte en bas de la carte
 
     this._indexData();
   }
@@ -602,10 +537,23 @@ export class ViennaMapController {
     if (!this.map) return [lat, lng];
     const containerHeight = this.containerEl?.clientHeight || 0;
     if (containerHeight <= 0) return [lat, lng];
-    // Décale le centre vers le sud afin de remonter le marqueur au-dessus de la fiche basse (~150px)
-    const offsetY = Math.min(78, Math.max(48, Math.round(containerHeight * 0.14)));
+    // Décale le centre vers le sud pour garder le marqueur visible au-dessus de la fiche basse
+    const offsetY = Math.round(this.bottomInset / 2);
     const projected = this.map.project([lat, lng], zoom);
     return this.map.unproject([projected.x, projected.y + offsetY], zoom);
+  }
+
+  /** Indique la hauteur de la fiche et remonte la carte si elle cache le lieu choisi. */
+  setBottomInset(height, place = null) {
+    this.bottomInset = Math.max(0, height || 0);
+    if (!this.map || !place || !this.bottomInset || !isValidCoord(place.lat, place.lng)) return;
+    const point = this.map.latLngToContainerPoint([place.lat, place.lng]);
+    const lowest = this.containerEl.clientHeight - this.bottomInset - 44;
+    if (point.y > lowest) this.map.panBy([0, point.y - lowest]);
+  }
+
+  clearSelection() {
+    this._setSelectedMarker(null, null);
   }
 
   _setSelectedMarker(placeId, marker) {
@@ -696,41 +644,6 @@ export class ViennaMapController {
     });
   }
 
-  _buildPopupContent(place) {
-    const title = place.name || place.shortName || 'Lieu';
-    const metaParts = [];
-
-    if (place.hours) {
-      metaParts.push(place.hours);
-    } else if (place.vibe) {
-      metaParts.push(place.vibe);
-    }
-
-    if (place.bookingDetail) {
-      metaParts.push(place.bookingDetail);
-    } else if (place.bestDay) {
-      metaParts.push(place.bestDay);
-    } else if (place.address && !metaParts.length) {
-      metaParts.push(place.address);
-    }
-
-    const metaHtml = metaParts.length
-      ? `<p class="vm-popup-meta">${escapeHtml(metaParts.slice(0, 2).join(' · '))}</p>`
-      : '';
-
-    const routeHref = escapeHtml(this.routeUrl(place, 'transit'));
-
-    return `
-      <div class="vm-popup-body">
-        <p class="vm-popup-title">${escapeHtml(title)}</p>
-        ${metaHtml}
-        <div class="vm-popup-actions">
-          <a class="vm-popup-link vm-popup-link--apple" href="${routeHref}" target="_blank" rel="noopener">Itinéraire</a>
-        </div>
-      </div>
-    `;
-  }
-
   _createMarker(place, { color, label, isHotel = false, isCafe = false }) {
     const L = window.L;
     const baseZIndex = isHotel ? 600 : isCafe ? 150 : 300;
@@ -742,14 +655,6 @@ export class ViennaMapController {
     });
 
     marker._vmBaseZIndex = baseZIndex;
-
-    marker.bindPopup(() => this._buildPopupContent(place), {
-      className: 'vm-popup',
-      maxWidth: 260,
-      closeButton: true,
-      autoPanPaddingTopLeft: POPUP_PAN_TOP_LEFT,
-      autoPanPaddingBottomRight: POPUP_PAN_BOTTOM_RIGHT,
-    });
 
     marker.on('click', () => {
       this._setSelectedMarker(place.id, marker);
@@ -963,7 +868,6 @@ export class ViennaMapController {
       revealed = true;
       this._clearPendingFocus();
       if (this.activeMarkers.get(place.id) !== marker) return;
-      marker.openPopup();
       this._pulseMarker(marker);
     };
 

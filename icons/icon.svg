@@ -1,26 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vienne 2026">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#8C1D2F" />
-      <stop offset="100%" stop-color="#58101C" />
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E7C97A" />
-      <stop offset="100%" stop-color="#B98E35" />
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1230"/>
+      <stop offset="0.5" stop-color="#2A3F86"/>
+      <stop offset="0.86" stop-color="#F2A878"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#gold)" stroke-width="5" opacity="0.65" />
-  <!-- Imperial arch / Stephansdom spire motif -->
-  <path d="M256 76 L278 158 L266 158 L286 244 L226 244 L246 158 L234 158 Z" fill="url(#gold)" />
-  <circle cx="256" cy="64" r="10" fill="#F8F3E9" />
-  <!-- Winter stars -->
-  <circle cx="144" cy="146" r="6" fill="#E7C97A" opacity="0.9" />
-  <circle cx="368" cy="146" r="6" fill="#E7C97A" opacity="0.9" />
-  <circle cx="116" cy="220" r="4" fill="#F8F3E9" opacity="0.7" />
-  <circle cx="396" cy="220" r="4" fill="#F8F3E9" opacity="0.7" />
-  <!-- Viennese coffee cup / arch base -->
-  <path d="M128 286 H384 V304 H128 Z" fill="url(#gold)" />
-  <text x="256" y="384" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="700" letter-spacing="4" fill="#F8F3E9">WIEN</text>
-  <text x="256" y="434" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="600" letter-spacing="6" fill="#E7C97A">19–23 DÉC</text>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- Flèche de Stephansdom à l'heure bleue -->
+  <path fill="#0D1528" d="M112 512V372l34-66 34 66 12-12 8-96 18-14 9-88 10-8 19-92 19 92 10 8 9 88 18 14 8 96 12 12 34-66 34 66v140z"/>
+  <path fill="#FFC65C" d="M244 214q12-22 24 0v40h-24zM238 318q18-32 36 0v62h-36z"/>
+  <path fill="#E9EEF4" d="M0 512V444l86-36 84 34 86-40 86 40 84-34 86 36v68z"/>
 </svg>

@@ -11,7 +11,7 @@ import {
   appleMapsUrl,
   googleMapsUrl,
 } from '../data/trip-data.js';
-import { ViennaMapController } from './map.js';
+import { ViennaMapController } from './map.js?v=10';
 
 const STORAGE_KEYS = {
   theme: 'vienne2026_theme',
@@ -33,15 +33,14 @@ const state = {
   mapController: null,
   selectedPlaceId: null,
   toastTimer: null,
+  scrollByTab: {}, // position de lecture gardée pour chaque onglet
 };
 
 const ICONS = {
-  star: `<svg class="inline-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5L14.5 9.5L21.5 12L14.5 14.5L12 21.5L9.5 14.5L2.5 12L9.5 9.5L12 2.5Z"/></svg>`,
   snowflake: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>`,
   plane: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
   train: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M8 21l2-3M16 21l-2-3M8.5 15h.01M15.5 15h.01"/></svg>`,
   download: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>`,
-  calendar: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
   copy: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   check: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
   chevronRight: `<svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
@@ -50,7 +49,11 @@ const ICONS = {
   route: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>`,
   close: `<svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
   history: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
-  eye: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
+  walk: `<svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.6"/><path d="M7 21l3-6M16 21l-2-6-3-3 1-5-4 2-1 4M12 7l3 4 3 1"/></svg>`,
+  pin: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  clock: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  price: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10.5h9M4 13.5h8"/></svg>`,
+  chevron: `<svg class="inline-icon chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
 };
 
 function escapeHtml(value) {
@@ -61,11 +64,6 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-}
-
-function compactTerminal(value) {
-  if (!value) return '';
-  return String(value).replace(/^Terminal\s+/i, 'T');
 }
 
 function showToast(message) {
@@ -133,7 +131,7 @@ function applyTheme() {
   const isDark = getEffectiveIsDark();
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', isDark ? '#120F0E' : '#FAF6EE');
+    themeMeta.setAttribute('content', isDark ? '#0D1528' : '#E9EEF4');
   }
 
   const toggleBtn = document.getElementById('btn-theme-toggle');
@@ -324,77 +322,66 @@ function hasCoords(place) {
 
 function renderPlaceActionButtons(place, mode = 'transit') {
   if (!hasCoords(place)) return '';
-  const placeId = escapeHtml(place.id);
   return `
-    <div class="action-row action-row--route">
-      <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, mode))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
-      <button type="button" class="btn btn--sm btn--map" data-focus-place="${placeId}">Voir sur la carte</button>
+    <div class="action-row">
+      <a class="btn btn--route" href="${escapeHtml(routeUrl(place, mode))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
+      <button type="button" class="btn btn--quiet" data-focus-place="${escapeHtml(place.id)}">Carte</button>
     </div>
   `;
 }
 
-function renderHistoryAccordion(place, { compact = false } = {}) {
-  const fullHistory = place?.history || (place?.id ? PLACES?.[place.id]?.history : null);
-  const noteOnly = !fullHistory && place?.historyNote ? place.historyNote : null;
-  if (!fullHistory && !noteOnly) return '';
+/** Trajet avec les lignes U1, U4, tram D… en pastilles aux couleurs des Wiener Linien. */
+function renderTransit(text, tag = 'p') {
+  if (!text) return '';
+  const icon = /\bvol\b|Terminal \d.*→.*Terminal \d/i.test(text)
+    ? ICONS.plane
+    : /\bU\d\b|tram|bus|railjet|VAL 1/i.test(text)
+      ? ICONS.train
+      : ICONS.walk;
+  const html = escapeHtml(text)
+    .replace(/\bU([1-6])\b/g, '<span class="line line--u$1">U$1</span>')
+    .replace(/\b([Tt]ram) ([A-Z]|\d{1,2})\b/g, '$1 <span class="line">$2</span>');
+  return `<${tag} class="transit">${icon}<span>${html}</span></${tag}>`;
+}
 
-  const sheetClass = compact ? ' accordion--history-sheet' : '';
+function renderFacts(place) {
+  const facts = [
+    [ICONS.pin, place.address],
+    [ICONS.clock, place.hours],
+    [ICONS.price, place.price || place.priceRange],
+  ].filter(([, value]) => value);
+  if (!facts.length) return '';
+  return `
+    <div class="facts">
+      ${facts.map(([icon, value]) => `<div class="fact">${icon}<span>${escapeHtml(value)}</span></div>`).join('')}
+    </div>
+  `;
+}
 
-  if (noteOnly) {
-    return `
-      <details class="accordion accordion--history${sheetClass}">
-        <summary>
-          <span class="history-summary-wrap">
-            <span class="history-summary-label">${ICONS.history}<span>Histoire du lieu</span></span>
-          </span>
-        </summary>
-        <div class="accordion-body history-body">
-          <p class="history-intro">${escapeHtml(noteOnly)}</p>
-        </div>
-      </details>
-    `;
-  }
-
-  const pointsHtml =
-    Array.isArray(fullHistory.points) && fullHistory.points.length
-      ? `
-        <ul class="history-points">
-          ${fullHistory.points
-            .map(
-              (pt) => `
-              <li>
-                <strong>${escapeHtml(pt.label)}</strong>
-                <span>${escapeHtml(pt.text)}</span>
-              </li>
-            `
-            )
-            .join('')}
-        </ul>
-      `
-      : '';
-
-  const lookForHtml = fullHistory.lookFor
-    ? `
-      <div class="history-lookfor">
-        ${ICONS.eye}
-        <p><strong>À observer sur place :</strong> ${escapeHtml(fullHistory.lookFor)}</p>
-      </div>
-    `
-    : '';
+function renderHistory(place) {
+  const history = place?.history || (place?.id ? PLACES?.[place.id]?.history : null);
+  const note = !history && place?.historyNote ? place.historyNote : null;
+  if (!history && !note) return '';
 
   return `
-    <details class="accordion accordion--history${sheetClass}">
+    <details class="fold">
       <summary>
-        <span class="history-summary-wrap">
-          <span class="history-summary-label">${ICONS.history}<span>Point histoire</span></span>
-          ${fullHistory.era ? `<span class="history-summary-era">${escapeHtml(fullHistory.era)}</span>` : ''}
-        </span>
+        ${ICONS.history}
+        <span>Histoire du lieu${history?.era ? `<span class="fold-sub">${escapeHtml(history.era)}</span>` : ''}</span>
+        ${ICONS.chevron}
       </summary>
-      <div class="accordion-body history-body">
-        ${fullHistory.title ? `<p class="history-heading">${escapeHtml(fullHistory.title)}</p>` : ''}
-        ${fullHistory.intro ? `<p class="history-intro">${escapeHtml(fullHistory.intro)}</p>` : ''}
-        ${pointsHtml}
-        ${lookForHtml}
+      <div class="prose">
+        ${note ? `<p>${escapeHtml(note)}</p>` : ''}
+        ${history?.title ? `<p class="history-heading">${escapeHtml(history.title)}</p>` : ''}
+        ${history?.intro ? `<p>${escapeHtml(history.intro)}</p>` : ''}
+        ${
+          Array.isArray(history?.points) && history.points.length
+            ? `<ul class="history-points">${history.points
+                .map((pt) => `<li><strong>${escapeHtml(pt.label)}</strong>${escapeHtml(pt.text)}</li>`)
+                .join('')}</ul>`
+            : ''
+        }
+        ${history?.lookFor ? `<p class="history-lookfor"><strong>À observer sur place :</strong> ${escapeHtml(history.lookFor)}</p>` : ''}
       </div>
     </details>
   `;
@@ -496,115 +483,247 @@ function formatDelay(minutes) {
 }
 
 function formatWhen(item, nowAbs) {
-  const time = item.step.time;
-  if (!Number.isFinite(nowAbs)) return `${item.day.label} · ${time}`;
-  const todayIndex = Math.floor(nowAbs / 1440);
-  const itemIndex = Math.floor(item.start / 1440);
-  if (itemIndex === todayIndex) return `${time} · ${formatDelay(item.start - nowAbs)}`;
-  if (itemIndex === todayIndex + 1) return `Demain · ${time}`;
-  return `${item.day.label} · ${time}`;
+  if (!Number.isFinite(nowAbs)) return item.day.label;
+  const daysAhead = Math.floor(item.start / 1440) - Math.floor(nowAbs / 1440);
+  if (daysAhead === 0) return formatDelay(item.start - nowAbs);
+  return daysAhead === 1 ? 'demain' : item.day.label;
 }
 
-function getTripCountdownBanner() {
+function getHeaderSubtitle() {
   const now = getNow();
+  const today = getTodayDay();
+  if (today) return `${today.label}, jour ${DAYS.indexOf(today) + 1} sur ${DAYS.length}`;
   const tripStart = new Date('2026-12-19T00:00:00+01:00');
-  const tripEnd = new Date('2026-12-23T23:59:59+01:00');
-
   if (now < tripStart) {
-    const diffDays = Math.ceil((tripStart - now) / (1000 * 60 * 60 * 24));
-    return diffDays === 1
-      ? 'Départ demain · Vienne sous les lumières de l’Avent'
-      : `Départ dans ${diffDays} jours · Sam. 19 déc. 2026`;
+    const days = Math.ceil((tripStart - now) / 86400000);
+    return days === 1 ? 'Départ demain' : `Départ dans ${days} jours`;
   }
-  if (now <= tripEnd) {
-    const dayIndex = Math.floor((now - tripStart) / (1000 * 60 * 60 * 24));
-    const currentDay = DAYS[dayIndex];
-    return currentDay
-      ? `En direct · ${currentDay.label} — ${currentDay.title}`
-      : 'En direct à Vienne';
-  }
-  return 'Carnet archivé · 19–23 décembre 2026';
+  return '19–23 décembre 2026';
 }
 
-/* ---------------- Render: Overview ---------------- */
+function updateHeader() {
+  const el = document.getElementById('header-subtitle');
+  if (el) el.textContent = getHeaderSubtitle();
+}
 
-function renderNowCard() {
-  const { abs, current, next } = getNowAndNext();
+/* ---------------- Render: Accueil ---------------- */
+
+/** Le ciel de l'accueil suit l'heure de Vienne (coucher du soleil vers 16h05 en décembre). */
+function getSkyPhase({ minutes } = getViennaClock()) {
+  if (minutes >= 495 && minutes < 930) return 'day';
+  if ((minutes >= 405 && minutes < 495) || (minutes >= 930 && minutes < 1020)) return 'twilight';
+  return 'night';
+}
+
+/** Grande roue du Prater, Hôtel de ville, Stephansdom et Karlskirche au-dessus des toits. */
+const CITY_SVG = `
+  <svg class="sky-city" viewBox="0 0 400 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="city-line" stroke-width="2.4">
+      <circle cx="46" cy="80" r="36"/>
+      <path stroke-width="1" d="M46 44V116M10 80H82M20.5 54.500L71.500 105.500M71.500 54.500L20.500 105.500M32 47L60 113M60 47L32 113M13 66L79 94M79 66L13 94"/>
+      <path d="M46 80L30 140M46 80L62 140"/>
+    </g>
+    <g class="city">
+      <path d="M42 40h8v7h-8zM42 113h8v7h-8zM6 76h7v8H6zM79 76h7v8h-7zM16 50h8v7h-8zM68 50h8v7h-8zM16 103h8v7h-8zM68 103h8v7h-8z"/>
+      <path d="M96 146V100h12V84l4-12 4 12v16h5V58h3l5-30 5 30h3v42h5V84l4-12 4 12v16h12v46z"/>
+      <path d="M186 146V98l3-4 2-32 4-3 2-29 2-2 2.500-26 2.500 26 2 2 2 29 4 3 2 32 3 4v10l9-35h52l10 35V84l-1-3 7-13 7 13-1 3v62z"/>
+      <path d="M316 146V84l-1-4 5-8 5 8-1 4v14h4c0-22 7-33 18-34l1-8 2-7 2 7 1 8c11 1 18 12 18 34h4V84l-1-4 5-8 5 8-1 4v62z"/>
+    </g>
+    <path class="roof-pattern" d="M228 100l5-8 5 8 5-8 5 8 5-8 5 8 5-8 5 8 5-8 5 8M230 91l4-7 5 7 5-7 5 7 5-7 5 7 5-7 5 7 4-7"/>
+    <path class="windows" d="M127 66h4v6h-4zM127 82h4v6h-4zM103 108h3v7h-3zM112 108h3v7h-3zM121 108h3v7h-3zM134 108h3v7h-3zM143 108h3v7h-3zM152 108h3v7h-3zM199 72h4v9h-4zM199 100h4v10h-4zM230 112h4v12h-4zM243 112h4v12h-4zM256 112h4v12h-4zM269 112h4v12h-4zM335 84h4v8h-4zM347 84h4v8h-4zM359 84h4v8h-4zM344 108h10v14h-10z"/>
+    <path class="ground" d="M0 152V131l22-10 26 11 32-14 34 14 30-10 28 10 36-13 38 13 30-9 28 9 34-14 36 14 26-10v30z"/>
+  </svg>
+`;
+
+function renderSky() {
+  const { abs, clock, current, next } = getNowAndNext();
   const focus = next || current;
-  if (!focus) return '';
+  const phase = getSkyPhase(clock);
 
-  const focusPlace = getPlaceForId(focus.step.placeId);
-  const transit = next ? getStepTransit(next.step, next.index) : '';
-  const isOutboundFlight = focus.step.id === 'sat-flight';
-  const showRoute = Boolean(next) && Number.isFinite(abs) && !isOutboundFlight && hasCoords(focusPlace);
+  if (!focus) {
+    return `
+      <section class="sky" data-phase="${phase}">
+        <p class="sky-title">Le séjour est terminé</p>
+        <p>Le programme et la carte restent consultables.</p>
+        ${CITY_SVG}
+      </section>
+    `;
+  }
 
-  const currentBlock = current
-    ? `
-      <div class="now-block now-block--current">
-        <span class="now-label now-label--live"><span class="now-dot" aria-hidden="true"></span>En ce moment · ${escapeHtml(current.step.time)}${current.step.endTime ? ` – ${escapeHtml(current.step.endTime)}` : ''}</span>
-        <p class="now-title">${escapeHtml(current.step.title)}</p>
-      </div>
-    `
-    : '';
-
-  const nextBlock = next
-    ? `
-      <div class="now-block">
-        <span class="now-label">${current ? 'Ensuite' : 'Prochaine étape'} · ${escapeHtml(formatWhen(next, abs))}</span>
-        <p class="now-title now-title--big">${escapeHtml(next.step.title)}</p>
-        ${transit ? `<p class="now-transit">${ICONS.train}<span>${escapeHtml(transit)}</span></p>` : ''}
-      </div>
-    `
-    : '';
+  const place = getPlaceForId(focus.step.placeId);
+  const showRoute =
+    Boolean(next) && Number.isFinite(abs) && focus.step.id !== 'sat-flight' && hasCoords(place);
 
   return `
-    <section class="now-card" aria-label="Maintenant et prochaine étape">
-      ${currentBlock}
-      ${nextBlock}
-      <div class="now-actions">
-        ${showRoute ? `<a class="btn btn--primary" href="${escapeHtml(routeUrl(focusPlace))}" target="_blank" rel="noopener">${ICONS.route}<span>Y aller</span></a>` : ''}
-        <button type="button" class="btn btn--secondary" data-jump-step-day="${escapeHtml(focus.day.id)}" data-jump-step-id="${escapeHtml(focus.step.id)}">Voir dans le programme</button>
+    <section class="sky" data-phase="${phase}" aria-label="Maintenant et prochaine étape">
+      ${
+        current && next
+          ? `<p class="sky-now"><span>En ce moment : ${escapeHtml(current.step.title)}${current.step.endTime ? `, jusqu’à ${escapeHtml(current.step.endTime)}` : ''}</span></p>`
+          : ''
+      }
+      <p class="sky-when"><span class="sky-time">${escapeHtml(focus.step.time)}</span><span>${next ? escapeHtml(formatWhen(next, abs)) : 'en ce moment'}</span></p>
+      <h2 class="sky-title" id="heading-overview">${escapeHtml(focus.step.title)}</h2>
+      ${next ? renderTransit(getStepTransit(next.step, next.index)) : ''}
+      <div class="sky-actions">
+        ${showRoute ? `<a class="btn btn--go" href="${escapeHtml(routeUrl(place))}" target="_blank" rel="noopener">${ICONS.route}<span>Y aller</span></a>` : ''}
+        <button type="button" class="btn btn--sky" data-jump-step-day="${escapeHtml(focus.day.id)}" data-jump-step-id="${escapeHtml(focus.step.id)}">Voir l’étape</button>
       </div>
+      ${CITY_SVG}
     </section>
   `;
 }
 
+/** Les étapes du jour, ou celles du lendemain quand la journée est finie. */
+function renderAgenda() {
+  const { abs, clock, current, next } = getNowAndNext();
+  const timeline = getTimeline();
+  const today = getTodayDay(clock);
+  const todayHasMore = today && timeline.some((item) => item.day === today && item.end > abs);
+  const day = todayHasMore ? today : next?.day;
+  if (!day) return '';
+
+  let heading = day.label;
+  if (day === today) heading = 'Aujourd’hui';
+  else if (today && DAYS.indexOf(day) === DAYS.indexOf(today) + 1) heading = 'Demain';
+
+  return `
+    <div class="section-head">
+      <h2 class="section-title">${escapeHtml(heading)}</h2>
+      <button type="button" class="text-btn" data-jump-tab="itinerary" data-jump-day="${escapeHtml(day.id)}">Tout le programme</button>
+    </div>
+    <div class="group">
+      ${timeline
+        .filter((item) => item.day === day)
+        .map((item) => {
+          const isNow = current?.step === item.step;
+          const isNext = next?.step === item.step;
+          const isDone = !isNow && item.end <= abs;
+          const label = isNow ? 'En cours' : isNext ? 'Prochaine' : isDone ? 'Passée' : '';
+          return `
+            <button type="button" class="row ${isNow ? 'is-now' : ''} ${isNext ? 'is-next' : ''} ${isDone ? 'is-done' : ''}" data-jump-step-day="${escapeHtml(day.id)}" data-jump-step-id="${escapeHtml(item.step.id)}">
+              <span class="row-time">${escapeHtml(item.step.time)}</span>
+              <span class="row-main"><strong>${escapeHtml(item.step.title)}</strong></span>
+              ${label ? `<span class="row-state">${label}</span>` : ICONS.chevronRight}
+            </button>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
 function updateNowCard() {
-  const slot = document.getElementById('now-card-slot');
-  if (slot) slot.innerHTML = renderNowCard();
+  updateHeader();
+  const sky = document.getElementById('sky-slot');
+  if (sky) sky.innerHTML = renderSky();
+  const agenda = document.getElementById('agenda-slot');
+  if (agenda) agenda.innerHTML = renderAgenda();
 }
 
 function isStandaloneApp() {
   return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
 
-function renderReservationCard(res) {
-  const place = getPlaceForId(res.placeId);
-  return `
-    <article class="card">
-      <div class="wallet-top">
-        <div>
-          <h3 class="wallet-title">${escapeHtml(res.title)}</h3>
-          <p class="wallet-sub">${escapeHtml(res.date)} · ${escapeHtml(res.time)}</p>
-        </div>
-        <span class="badge ${getBadgeClass(res.status)}">${escapeHtml(res.statusLabel || 'Confirmé')}</span>
+/** Dates d'un billet : « Dim. 20 – Mar. 22 déc. » → premier et dernier jour du mois. */
+function parseTicketDays(dateLabel) {
+  const text = String(dateLabel || '').replace(/\b20\d{2}\b/g, '');
+  const days = [...text.matchAll(/\b(\d{1,2})\b/g)].map((m) => Number(m[1]));
+  return { first: days[0], last: days[days.length - 1] };
+}
+
+function getTickets() {
+  const { hotel, flights } = TRIP_META;
+  const flightTicket = (leg) => ({
+    dateLabel: leg.date,
+    time: `${leg.depTime} – ${leg.arrTime}`,
+    title: `${leg.from.replace(/ \(.*/, '')} → ${leg.to.replace(/ \(.*/, '')}`,
+    subtitle: `Vol ${leg.code}, ${leg.depTime} – ${leg.arrTime}`,
+    status: 'confirmed',
+    statusLabel: 'Confirmé',
+    body: `
+      <div class="prose">
+        <p><strong>${escapeHtml(flights.airline)} ${escapeHtml(leg.code)}</strong>, ${escapeHtml(leg.duration)}. Billets dans Apple Cartes.</p>
+        <p>Départ ${escapeHtml(leg.from)}, ${escapeHtml(leg.fromTerminal)}.<br>Arrivée ${escapeHtml(leg.to)}, ${escapeHtml(leg.toTerminal)}.</p>
+        ${leg.notes ? `<p>${escapeHtml(leg.notes)}</p>` : ''}
+        ${
+          flights.pnr
+            ? `<div class="copy-line"><span>Code PNR <strong>${escapeHtml(flights.pnr)}</strong></span><button type="button" class="copy-btn" data-copy="${escapeHtml(flights.pnr)}" data-copy-label="PNR copié">${ICONS.copy}<span>Copier</span></button></div>`
+            : ''
+        }
       </div>
-      <p class="step-desc">${escapeHtml(res.detail)}</p>
-      <p class="step-meta-line">${escapeHtml(res.price)}${res.reference ? ` · ${escapeHtml(res.reference)}` : ''}</p>
-      ${
-        res.tips
-          ? `
-          <details class="accordion">
-            <summary>Conseil pratique</summary>
-            <div class="accordion-body">
-              <p>${escapeHtml(res.tips)}</p>
-            </div>
-          </details>
-        `
-          : ''
-      }
-      ${place ? renderPlaceActionButtons(place) : ''}
-    </article>
+    `,
+  });
+
+  const hotelTicket = {
+    dateLabel: hotel.dates.replace(/\(.*/, ''),
+    time: '04h40', // check-out
+    title: hotel.name,
+    subtitle: '4 nuits',
+    status: 'confirmed',
+    statusLabel: 'Confirmé',
+    body: `
+      <div class="prose">
+        <div class="copy-line"><span>${escapeHtml(hotel.address)}<br>${escapeHtml(hotel.postalCode)} ${escapeHtml(hotel.city)}</span><button type="button" class="copy-btn" data-copy="${escapeHtml(hotel.fullAddress)}" data-copy-label="Adresse copiée">${ICONS.copy}<span>Copier</span></button></div>
+        <p>${escapeHtml(hotel.walkToU1)}. ${escapeHtml(hotel.walkToVal1)}.</p>
+        <p>${escapeHtml(hotel.price)} pour ${escapeHtml(hotel.dates)}</p>
+      </div>
+      ${renderPlaceActionButtons(getPlaceForId('hotel') || { id: 'hotel', ...hotel })}
+    `,
+  };
+
+  const reservationTickets = RESERVATIONS.map((res) => ({
+    dateLabel: res.date,
+    time: res.time,
+    title: res.title,
+    subtitle: res.time,
+    status: res.status,
+    statusLabel: res.statusLabel || 'Confirmé',
+    body: `
+      <div class="prose">
+        <p>${escapeHtml(res.detail)}</p>
+        <div class="facts">
+          <div class="fact">${ICONS.pin}<span>${escapeHtml(res.address)}</span></div>
+          <div class="fact">${ICONS.price}<span>${escapeHtml(res.price)}</span></div>
+        </div>
+        ${res.reference ? `<p>${escapeHtml(res.reference)}</p>` : ''}
+        ${res.tips ? `<p>${escapeHtml(res.tips)}</p>` : ''}
+      </div>
+      ${renderPlaceActionButtons(getPlaceForId(res.placeId))}
+    `,
+  }));
+
+  return [flightTicket(flights.outbound), hotelTicket, ...reservationTickets, flightTicket(flights.inbound)]
+    .map((ticket) => {
+      const { first, last } = parseTicketDays(ticket.dateLabel);
+      const times = [...ticket.time.matchAll(/(\d{1,2})h(\d{2})/g)].map((m) => Number(m[1]) * 60 + Number(m[2]));
+      // Sans horaire, le billet vaut jusqu'à la fin de la journée.
+      const lastTime = times.length ? times[times.length - 1] : 1439;
+      return { ...ticket, first, last, end: last * 1440 + lastTime };
+    })
+    .sort((x, y) => x.end - y.end);
+}
+
+function renderTicket(ticket) {
+  const isRange = ticket.first !== ticket.last;
+  const firstDay = DAYS.find((d) => dayOfMonth(d) === ticket.first);
+  const lastDay = DAYS.find((d) => dayOfMonth(d) === ticket.last);
+  const weekday = (day) => escapeHtml(day?.shortLabel.split(' ')[0] || '');
+  return `
+    <details class="ticket">
+      <summary>
+        <span class="day-tile">
+          ${isRange ? `${weekday(firstDay)}–${weekday(lastDay)}` : weekday(lastDay)}
+          <b class="${isRange ? 'is-range' : ''}">${isRange ? `${ticket.first}–${ticket.last}` : ticket.last}</b>
+        </span>
+        <span class="row-main">
+          <strong>${escapeHtml(ticket.title)}</strong>
+          <span>${escapeHtml(ticket.subtitle)}</span>
+          <span class="badge ${getBadgeClass(ticket.status)}">${escapeHtml(ticket.statusLabel)}</span>
+        </span>
+        ${ICONS.chevron}
+      </summary>
+      <div class="ticket-body">${ticket.body}</div>
+    </details>
   `;
 }
 
@@ -612,234 +731,176 @@ function renderOverview() {
   const container = document.getElementById('view-overview');
   if (!container) return;
 
-  const { hotel, flights } = TRIP_META;
-  const hotelPlace = getPlaceForId('hotel') || {
-    id: 'hotel',
-    name: hotel.name,
-    lat: hotel.lat,
-    lng: hotel.lng,
-  };
-
+  const { abs } = getNowAndNext();
+  const tickets = getTickets();
+  // 1 h 30 de marge : un billet reste sous la main pendant la visite.
+  const past = tickets.filter((t) => t.end + 90 < abs);
+  const upcoming = tickets.filter((t) => !past.includes(t));
   const doneCount = CHECKLIST_ITEMS.filter((item) => state.checklist[item.id]).length;
-  const totalCount = CHECKLIST_ITEMS.length;
-
-  const mainDays = DAYS.filter((d) => ['sun-20', 'mon-21', 'tue-22'].includes(d.id));
-  const confirmedRes = RESERVATIONS.filter((r) => r.status === 'confirmed');
-  const otherRes = RESERVATIONS.filter((r) => r.status !== 'confirmed');
-
-  const programmeDayId = (getTodayDay() || DAYS[0]).id;
-  const showInstall = !isStandaloneApp();
 
   container.innerHTML = `
-    <div id="now-card-slot">${renderNowCard()}</div>
-
-    <div class="hero-card" id="heading-overview">
-      <div class="hero-eyebrow">${ICONS.star}<span>${escapeHtml(getTripCountdownBanner())}</span></div>
-      <h2 class="hero-heading">${escapeHtml(TRIP_META.title)}</h2>
-      <p class="hero-meta">${escapeHtml(TRIP_META.datesLabel)} · ${escapeHtml(TRIP_META.travelers)}</p>
-      <div class="hero-weather-note">
-        ${ICONS.snowflake}
-        <span>${escapeHtml(TRIP_META.weatherNote || '0–5 °C, nuit dès 16h05 : manteau chaud, bonnet, gants et bonnes chaussures.')}</span>
-      </div>
-      <div class="hero-pills">
-        <span class="hero-pill">${ICONS.plane}<span>OS 156 / OS 151</span></span>
-        <span class="hero-pill">${ICONS.train}<span>Pass 7j WienMobil 25,20 €</span></span>
-      </div>
-      <div class="hero-actions ${showInstall ? '' : 'hero-actions--single'}">
-        ${showInstall ? `<button type="button" class="btn btn--gold" id="btn-open-install">${ICONS.download}<span>Installer iPhone</span></button>` : ''}
-        <button type="button" class="btn btn--gold" data-jump-tab="itinerary" data-jump-day="${escapeHtml(programmeDayId)}">${ICONS.calendar}<span>Programme</span></button>
-      </div>
-    </div>
+    <div id="sky-slot">${renderSky()}</div>
+    ${abs === Infinity ? '' : `<p class="weather">${ICONS.snowflake}<span>${escapeHtml(TRIP_META.weatherNote)}</span></p>`}
+    <div id="agenda-slot">${renderAgenda()}</div>
 
     <div class="section-head">
-      <h2 class="section-title">Portefeuille Réservations</h2>
-      <span class="section-kicker">Accès hors-ligne</span>
+      <h2 class="section-title">Billets et réservations</h2>
     </div>
-
-    <div class="wallet-grid">
-      <article class="card">
-        <div class="wallet-top">
-          <div>
-            <h3 class="wallet-title">Vols ${escapeHtml(flights.airline)}</h3>
-            <p class="wallet-sub">${flights.bookingRef ? `Dossier ${escapeHtml(flights.bookingRef)}` : 'Genève (GVA) ⇄ Vienne (VIE) · Billets dans Apple Cartes'}</p>
-          </div>
-          <span class="badge badge--confirmed">Confirmé</span>
-        </div>
-        ${flights.pnr ? `
-        <div class="pnr-bar">
-          <div>
-            <span class="pnr-label">Code PNR</span>
-            <div class="pnr-code">${escapeHtml(flights.pnr)}</div>
-          </div>
-          <button type="button" class="copy-btn" data-copy="${escapeHtml(flights.pnr)}" data-copy-label="PNR copié">
-            ${ICONS.copy}<span>Copier</span>
-          </button>
-        </div>` : ''}
-        <div class="flight-legs">
-          <div class="flight-leg">
-            <div class="flight-leg-top">
-              <span class="flight-code">${ICONS.plane}<span>Aller · ${escapeHtml(flights.outbound.code)}</span></span>
-              <span class="flight-times-inline">${escapeHtml(flights.outbound.depTime)} → ${escapeHtml(flights.outbound.arrTime)}</span>
-            </div>
-            <div class="flight-leg-bottom">
-              <span class="flight-route">${escapeHtml(flights.outbound.date)} · ${escapeHtml(flights.outbound.from)} (${escapeHtml(compactTerminal(flights.outbound.fromTerminal))}) → ${escapeHtml(flights.outbound.to)} (${escapeHtml(compactTerminal(flights.outbound.toTerminal))})</span>
-              <span class="flight-duration">${escapeHtml(flights.outbound.duration)}</span>
-            </div>
-          </div>
-          <div class="flight-leg">
-            <div class="flight-leg-top">
-              <span class="flight-code">${ICONS.plane}<span>Retour · ${escapeHtml(flights.inbound.code)}</span></span>
-              <span class="flight-times-inline">${escapeHtml(flights.inbound.depTime)} → ${escapeHtml(flights.inbound.arrTime)}</span>
-            </div>
-            <div class="flight-leg-bottom">
-              <span class="flight-route">${escapeHtml(flights.inbound.date)} · ${escapeHtml(flights.inbound.from)} (${escapeHtml(compactTerminal(flights.inbound.fromTerminal))}) → ${escapeHtml(flights.inbound.to)} (${escapeHtml(compactTerminal(flights.inbound.toTerminal))})</span>
-              <span class="flight-duration">${escapeHtml(flights.inbound.duration)}</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="wallet-top">
-          <div>
-            <h3 class="wallet-title">${escapeHtml(hotel.name)}</h3>
-            <p class="wallet-sub">${escapeHtml(hotel.dates)}</p>
-          </div>
-          <span class="badge badge--confirmed">${escapeHtml(hotel.price)}</span>
-        </div>
-        <div class="pnr-bar">
-          <span class="wallet-sub" style="margin:0;">${escapeHtml(hotel.address)}, ${escapeHtml(hotel.postalCode)} ${escapeHtml(hotel.city)}</span>
-          <button type="button" class="copy-btn" data-copy="${escapeHtml(hotel.fullAddress)}" data-copy-label="Adresse copiée">
-            ${ICONS.copy}<span>Copier</span>
-          </button>
-        </div>
-        <p class="step-meta-line">${escapeHtml(hotel.walkToU1)} · ${escapeHtml(hotel.walkToVal1)}</p>
-        ${renderPlaceActionButtons(hotelPlace)}
-      </article>
-
-      ${confirmedRes.map(renderReservationCard).join('')}
-    </div>
-
+    <div class="tickets">${upcoming.map(renderTicket).join('')}</div>
     ${
-      otherRes.length > 0
+      past.length
         ? `
-        <div class="section-head">
-          <h2 class="section-title">Transports &amp; Pause café</h2>
-          <span class="section-kicker">À activer / libre</span>
-        </div>
-        <div class="wallet-grid">
-          ${otherRes.map(renderReservationCard).join('')}
-        </div>
+        <details class="past-tickets">
+          <summary>Billets passés (${past.length})${ICONS.chevron}</summary>
+          <div class="tickets">${past.map(renderTicket).join('')}</div>
+        </details>
       `
         : ''
     }
 
     <div class="section-head">
-      <h2 class="section-title">Les 3 journées clés</h2>
-      <button type="button" class="btn btn--sm btn--secondary" data-jump-tab="itinerary" data-jump-day="sat-19">5 jours complets</button>
+      <h2 class="section-title">Les 5 jours</h2>
     </div>
-
-    <div class="day-summary-list">
-      ${mainDays
-        .map(
-          (day) => `
-          <button type="button" class="day-summary-card" style="--day-accent: ${escapeHtml(day.themeColor || '#8C1D2F')}" data-jump-tab="itinerary" data-jump-day="${escapeHtml(day.id)}">
-            <div>
-              <strong>${escapeHtml(day.label)} · ${escapeHtml(day.title)}</strong>
-              <span>${escapeHtml(day.summary)}</span>
-            </div>
-            <span class="day-summary-arrow" aria-hidden="true">${ICONS.chevronRight}</span>
+    <div class="group">
+      ${DAYS.map((day) => {
+        const [weekday, number] = day.shortLabel.split(' ');
+        return `
+          <button type="button" class="row" data-jump-tab="itinerary" data-jump-day="${escapeHtml(day.id)}">
+            <span class="day-tile">${escapeHtml(weekday)}<b>${escapeHtml(number)}</b></span>
+            <span class="row-main"><strong>${escapeHtml(day.title)}</strong></span>
+            ${ICONS.chevronRight}
           </button>
-        `
-        )
-        .join('')}
+        `;
+      }).join('')}
     </div>
 
     <div class="section-head">
-      <h2 class="section-title">Checklist départ</h2>
-      <span class="checklist-progress" id="checklist-progress">${doneCount}/${totalCount} prêts</span>
+      <h2 class="section-title">Préparatifs</h2>
     </div>
-
-    <article class="card">
-      <div class="checklist-items" id="checklist-items">
+    <div class="group">
+      <details>
+        <summary class="row">
+          <span class="row-main"><strong>Checklist</strong></span>
+          <span class="row-state" id="checklist-progress">${doneCount} sur ${CHECKLIST_ITEMS.length}</span>
+          ${ICONS.chevron}
+        </summary>
         ${CHECKLIST_ITEMS.map((item) => {
           const checked = Boolean(state.checklist[item.id]);
           return `
             <label class="check-row ${checked ? 'is-done' : ''}">
               <input type="checkbox" data-check-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''}>
-              <span class="check-row-text">
+              <span>
                 <strong>${escapeHtml(item.label)}</strong>
                 ${item.detail ? `<span>${escapeHtml(item.detail)}</span>` : ''}
               </span>
             </label>
           `;
         }).join('')}
-      </div>
-    </article>
-
-    <div class="section-head">
-      <h2 class="section-title">Mini-budget estimé (2 pers.)</h2>
-      <span class="section-kicker">Repères sur place</span>
+      </details>
+      <details>
+        <summary class="row">
+          <span class="row-main"><strong>Budget pour deux</strong></span>
+          <span class="row-state">~990 – 1 075 €</span>
+          ${ICONS.chevron}
+        </summary>
+        <ul class="budget-list">
+          <li><span>Hôtel Motel One (4 nuits)</span><span>519,44 €</span></li>
+          <li><span>Belvédère Supérieur (2 adultes)</span><span>46,00 €</span></li>
+          <li><span>Schönbrunn Palace Ticket (2 adultes)</span><span>84,00 €</span></li>
+          <li><span>Transports (2× Pass 7j + VAL 1 + Railjet)</span><span>~83,40 €</span></li>
+          <li><span>Repas, cafés et marchés</span><span>~260 – 340 €</span></li>
+          <li><span>Total estimé, hors vols</span><span>~990 – 1 075 €</span></li>
+        </ul>
+      </details>
+      ${
+        isStandaloneApp()
+          ? ''
+          : `<button type="button" class="row" id="btn-open-install"><span class="row-main"><strong>Installer sur l’iPhone</strong><span>Ouvrir le carnet comme une application, même hors ligne</span></span>${ICONS.download}</button>`
+      }
     </div>
-
-    <article class="card">
-      <ul class="budget-list">
-        <li><span>Hôtel Motel One (4 nuits)</span><span>519,44 €</span></li>
-        <li><span>Belvédère Supérieur (2 adultes)</span><span>46,00 €</span></li>
-        <li><span>Schönbrunn Palace Ticket (2 adultes)</span><span>84,00 €</span></li>
-        <li><span>Transports (2× Pass 7j + VAL 1 + Railjet)</span><span>~83,40 €</span></li>
-        <li><span>Repas, cafés &amp; marchés (hors vols)</span><span>~260 – 340 €</span></li>
-        <li><span>Total estimé (hors vols)</span><span>~990 – 1 075 €</span></li>
-      </ul>
-    </article>
   `;
 }
 
 /* ---------------- Render: Itinerary ---------------- */
 
 function renderQuickOptionBlock(option) {
-  if (!option) return '';
   return `
-    <article class="card">
-      <div class="wallet-top">
-        <div>
-          <h3 class="wallet-title">${escapeHtml(option.title)}</h3>
-          ${option.subtitle ? `<p class="wallet-sub">${escapeHtml(option.subtitle)}</p>` : ''}
-        </div>
-        <span class="badge badge--recommended">Choix rapide</span>
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">${escapeHtml(option.title)}</h2>
+        ${option.subtitle ? `<p class="fold-sub">${escapeHtml(option.subtitle)}</p>` : ''}
       </div>
-      <div class="choice-grid">
-        ${(option.choices || [])
-          .map((choice) => {
-            const place = choice.placeId ? getPlaceForId(choice.placeId) : null;
-            return `
-              <div class="choice-item">
-                <div class="choice-item-head">
-                  <strong>${escapeHtml(choice.label)}</strong>
-                  ${choice.badge ? `<span class="badge badge--optional">${escapeHtml(choice.badge)}</span>` : ''}
-                </div>
-                ${choice.summary ? `<p>${escapeHtml(choice.summary)}</p>` : ''}
-                <div class="choice-item-meta">
-                  ${[choice.price, choice.duration, choice.booking].filter(Boolean).map(escapeHtml).join(' · ')}
-                </div>
-                ${
-                  place || choice.url
-                    ? `<div class="action-row action-row--2" style="margin-top:8px;">
-                        ${place ? `<button type="button" class="btn btn--sm btn--map" data-focus-place="${escapeHtml(place.id)}">Voir sur carte</button>` : ''}
-                        ${choice.url ? `<a class="btn btn--sm btn--secondary" href="${escapeHtml(choice.url)}" target="_blank" rel="noopener">Site / Infos</a>` : ''}
-                      </div>`
-                    : ''
-                }
+    </div>
+    <div class="group">
+      ${(option.choices || [])
+        .map((choice) => {
+          const place = choice.placeId ? getPlaceForId(choice.placeId) : null;
+          const facts = [choice.price, choice.duration, choice.booking].filter(Boolean);
+          return `
+            <div class="choice">
+              <div class="choice-head">
+                <strong>${escapeHtml(choice.label)}</strong>
+                ${choice.badge ? `<span class="badge">${escapeHtml(choice.badge)}</span>` : ''}
               </div>
-            `;
-          })
-          .join('')}
-      </div>
-    </article>
+              ${choice.summary ? `<p>${escapeHtml(choice.summary)}</p>` : ''}
+              ${facts.length ? `<p>${facts.map(escapeHtml).join('<br>')}</p>` : ''}
+              ${
+                place || choice.url
+                  ? `<div class="action-row">
+                      ${place ? `<button type="button" class="btn btn--quiet" data-focus-place="${escapeHtml(place.id)}">Carte</button>` : ''}
+                      ${choice.url ? `<a class="btn btn--quiet" href="${escapeHtml(choice.url)}" target="_blank" rel="noopener">Site officiel</a>` : ''}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
   `;
 }
 
-function renderItinerary() {
+function renderStep(step, index) {
+  const place = getPlaceForId(step.placeId);
+  const transit = getStepTransit(step, index);
+  const tips = []
+    .concat(step.tips || [])
+    .concat(place?.tips && place.tips !== step.tips ? [place.tips] : [])
+    .concat(place?.highlights || [])
+    .filter(Boolean);
+
+  return `
+    ${transit ? `<li class="leg">${renderTransit(transit, 'div')}</li>` : ''}
+    <li class="step-card" id="step-${escapeHtml(step.id)}">
+      <span class="step-node" aria-hidden="true">${ICONS.check}</span>
+      <div class="step-top-row">
+        <span class="step-time">${escapeHtml(step.time)}${step.endTime ? ` – ${escapeHtml(step.endTime)}` : ''}</span>
+        <span class="step-state"></span>
+      </div>
+      <h3 class="step-title">${escapeHtml(step.title)}</h3>
+      ${step.badge ? `<span class="badge ${getBadgeClass(step.badgeType)}">${escapeHtml(step.badge)}</span>` : ''}
+      <p class="step-desc">${escapeHtml(step.description)}</p>
+      ${
+        place || tips.length
+          ? `
+          <details class="fold">
+            <summary>${ICONS.pin}<span>Infos et astuces</span>${ICONS.chevron}</summary>
+            <div class="prose">
+              ${place ? renderFacts(place) : ''}
+              ${tips.length ? `<ul>${tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}</ul>` : ''}
+              ${place?.officialUrl ? `<p><a href="${escapeHtml(place.officialUrl)}" target="_blank" rel="noopener">Site officiel</a></p>` : ''}
+            </div>
+          </details>
+        `
+          : ''
+      }
+      ${place ? renderHistory(place) : ''}
+      ${place ? renderPlaceActionButtons(place) : ''}
+    </li>
+  `;
+}
+
+function renderItinerary(slide = '') {
   const container = document.getElementById('view-itinerary');
   if (!container) return;
 
@@ -848,102 +909,30 @@ function renderItinerary() {
   const todayId = getTodayDay()?.id || null;
 
   container.innerHTML = `
-    <h2 id="heading-itinerary" class="visually-hidden">Programme jour par jour</h2>
-    <div class="day-pills-bar" role="tablist" aria-label="Choisir un jour">
+    <div class="day-pills-bar" role="group" aria-label="Choisir un jour">
       ${DAYS.map((day) => {
         const isActive = day.id === activeDay.id;
         const isToday = day.id === todayId;
+        const [weekday, number] = day.shortLabel.split(' ');
         return `
           <button
             type="button"
             class="day-pill ${isActive ? 'is-active' : ''} ${isToday ? 'is-today' : ''}"
-            role="tab"
-            aria-selected="${isActive}"
-            ${isToday ? `aria-label="${escapeHtml(day.shortLabel)} (aujourd’hui)"` : ''}
-            data-day-pill="${escapeHtml(day.id)}">
-            ${escapeHtml(day.shortLabel)}
-          </button>
+            aria-pressed="${isActive}"
+            aria-label="${escapeHtml(day.label)}${isToday ? ', aujourd’hui' : ''}"
+            data-day-pill="${escapeHtml(day.id)}"><span>${escapeHtml(weekday)}</span><b>${escapeHtml(number)}</b></button>
         `;
       }).join('')}
     </div>
 
-    <div class="day-banner" style="border-top-color: ${escapeHtml(activeDay.themeColor || '#8C1D2F')}">
-      <div class="day-banner-date">${escapeHtml(activeDay.dateLabel)}</div>
-      <h2>${escapeHtml(activeDay.title)}</h2>
-      <p>${escapeHtml(activeDay.summary)}</p>
-      ${
-        activeDay.transitSummary
-          ? `<div class="day-transit-note">${ICONS.train}<span>${escapeHtml(activeDay.transitSummary)}</span></div>`
-          : ''
-      }
+    <div class="day-content ${slide ? `slide-${slide}` : ''}">
+      <div class="day-intro">
+        <h2 id="heading-itinerary">${escapeHtml(activeDay.title)}</h2>
+        <p>${escapeHtml(activeDay.summary)}</p>
+      </div>
+      <ol class="timeline">${activeDay.steps.map(renderStep).join('')}</ol>
+      ${dayOptions.map(renderQuickOptionBlock).join('')}
     </div>
-
-    <div class="timeline">
-      ${activeDay.steps
-        .map((step, index) => {
-          const place = getPlaceForId(step.placeId);
-          const transit = step.transitNote || (index > 0 ? place?.transitFromPrev : '');
-          const tipsList = []
-            .concat(step.tips || [])
-            .concat(place?.tips && place.tips !== step.tips ? [place.tips] : [])
-            .concat(place?.highlights || [])
-            .filter(Boolean);
-
-          const isAlert = step.badgeType === 'alert';
-
-          return `
-            ${transit ? `<div class="transit-connector"><span>${escapeHtml(transit)}</span></div>` : ''}
-            <article class="step-card ${isAlert ? 'step-card--alert' : ''}" id="step-${escapeHtml(step.id)}">
-              <div class="step-top-row">
-                <span class="step-time">${escapeHtml(step.time)}${step.endTime ? ` – ${escapeHtml(step.endTime)}` : ''}</span>
-                ${step.badge ? `<span class="badge ${getBadgeClass(step.badgeType)}">${escapeHtml(step.badge)}</span>` : ''}
-              </div>
-              <h3 class="step-title">${escapeHtml(step.title)}</h3>
-              <p class="step-desc">${escapeHtml(step.description)}</p>
-              ${
-                place
-                  ? `<p class="step-meta-line">${[place.address, place.hours, place.price].filter(Boolean).map(escapeHtml).join(' · ')}</p>`
-                  : ''
-              }
-              ${place ? renderHistoryAccordion(place) : ''}
-              ${
-                tipsList.length > 0
-                  ? `
-                  <details class="accordion">
-                    <summary>Astuces &amp; repères sur place</summary>
-                    <div class="accordion-body">
-                      <ul>
-                        ${tipsList.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
-                      </ul>
-                      ${
-                        place?.officialUrl
-                          ? `<p><a href="${escapeHtml(place.officialUrl)}" target="_blank" rel="noopener">Site officiel</a></p>`
-                          : ''
-                      }
-                    </div>
-                  </details>
-                `
-                  : ''
-              }
-              ${place ? renderPlaceActionButtons(place) : ''}
-            </article>
-          `;
-        })
-        .join('')}
-    </div>
-
-    ${
-      dayOptions.length > 0
-        ? `
-        <div class="quick-options-block">
-          <div class="section-head" style="margin-bottom:0;">
-            <h2 class="section-title">Choix rapides du jour</h2>
-          </div>
-          ${dayOptions.map(renderQuickOptionBlock).join('')}
-        </div>
-      `
-        : ''
-    }
   `;
 
   applyStepHighlights();
@@ -951,12 +940,15 @@ function renderItinerary() {
 
 /** Marque l'étape en cours et la suivante dans le programme affiché (sans re-rendu). */
 function applyStepHighlights() {
-  const { current, next } = getNowAndNext();
-  document.querySelectorAll('.step-card.is-now, .step-card.is-next').forEach((el) => {
-    el.classList.remove('is-now', 'is-next');
-  });
-  if (current) document.getElementById(`step-${current.step.id}`)?.classList.add('is-now');
-  if (next) document.getElementById(`step-${next.step.id}`)?.classList.add('is-next');
+  const { abs, current, next } = getNowAndNext();
+  for (const item of getTimeline()) {
+    const el = document.getElementById(`step-${item.step.id}`);
+    if (!el) continue;
+    const isNow = current?.step === item.step;
+    el.classList.toggle('is-now', isNow);
+    el.classList.toggle('is-next', next?.step === item.step);
+    el.classList.toggle('is-past', !isNow && item.end <= abs);
+  }
 }
 
 /* ---------------- Render: Info / Pratique ---------------- */
@@ -979,37 +971,27 @@ function renderCafesList() {
   listEl.innerHTML = filtered
     .map(
       (cafe) => `
-      <article class="card">
-        <div class="wallet-top">
-          <div>
-            <h3 class="wallet-title">${escapeHtml(cafe.name)}</h3>
-            <p class="wallet-sub">${escapeHtml(cafe.address)}</p>
+      <details>
+        <summary class="row">
+          <span class="row-main">
+            <strong>${escapeHtml(cafe.name)}</strong>
+            <span>${escapeHtml(cafe.vibe)}</span>
+          </span>
+          ${ICONS.chevron}
+        </summary>
+        <div class="fold-body">
+          <div class="prose">
+            <p><strong>À goûter :</strong> ${escapeHtml(cafe.mustTry)}</p>
+            ${renderFacts(cafe)}
+            <p>${escapeHtml(cafe.bestDay)}. ${escapeHtml(cafe.walkFromHofburg)}.</p>
+            ${cafe.reservationStatus ? `<p><strong>Accès :</strong> ${escapeHtml(cafe.reservationStatus)}</p>` : ''}
+            ${cafe.notes ? `<p>${escapeHtml(cafe.notes)}</p>` : ''}
+            ${cafe.historyNote ? `<p><strong>Histoire :</strong> ${escapeHtml(cafe.historyNote)}</p>` : ''}
+            ${cafe.reservationUrl ? `<p><a href="${escapeHtml(cafe.reservationUrl)}" target="_blank" rel="noopener">Site officiel et réservation</a></p>` : ''}
           </div>
-          <span class="badge badge--optional">${escapeHtml(cafe.priceRange || '€€')}</span>
+          ${renderPlaceActionButtons(cafe, 'walk')}
         </div>
-        <p class="step-desc">${escapeHtml(cafe.vibe)} · <strong>${escapeHtml(cafe.mustTry)}</strong></p>
-        <p class="step-meta-line">${escapeHtml(cafe.bestDay)} · ${escapeHtml(cafe.walkFromHofburg)}</p>
-        ${
-          cafe.historyNote || cafe.notes || cafe.reservationStatus || cafe.reservationUrl
-            ? `
-            <details class="accordion">
-              <summary>${cafe.historyNote ? 'Infos, histoire &amp; réservation' : 'Infos &amp; réservation'}</summary>
-              <div class="accordion-body">
-                ${cafe.historyNote ? `<p class="cafe-history-note"><strong>Histoire :</strong> ${escapeHtml(cafe.historyNote)}</p>` : ''}
-                ${cafe.reservationStatus ? `<p><strong>Accès :</strong> ${escapeHtml(cafe.reservationStatus)}</p>` : ''}
-                ${cafe.notes ? `<p>${escapeHtml(cafe.notes)}</p>` : ''}
-                ${
-                  cafe.reservationUrl
-                    ? `<p><a href="${escapeHtml(cafe.reservationUrl)}" target="_blank" rel="noopener">Site officiel / Réservation</a></p>`
-                    : ''
-                }
-              </div>
-            </details>
-          `
-            : ''
-        }
-        ${renderPlaceActionButtons(cafe, 'walk')}
-      </article>
+      </details>
     `
     )
     .join('');
@@ -1067,23 +1049,27 @@ function renderCityPassDetails(cityPass) {
 }
 
 function renderMetroLines(metroLines) {
-  if (!Array.isArray(metroLines) || !metroLines.length) return '';
+  return (metroLines || [])
+    .map(
+      (m) => `
+      <div class="metro-item">
+        <span class="line ${/^U\d$/.test(m.line) ? `line--${m.line.toLowerCase()}` : ''}">${escapeHtml(m.line)}</span>
+        <div><strong>${escapeHtml(m.route)}</strong>${escapeHtml(m.usage)}</div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+/** Adresse de l'hôtel en plaque de rue viennoise, lisible par le chauffeur. */
+function renderStreetSign() {
+  const { hotel } = TRIP_META;
   return `
-    <div class="metro-list">
-      ${metroLines
-        .map(
-          (m) => `
-          <div class="metro-item">
-            <span class="metro-badge" style="background:${escapeHtml(m.color || '#8C1D2F')}">${escapeHtml(m.line)}</span>
-            <div>
-              <strong>${escapeHtml(m.route)}</strong>
-              <div>${escapeHtml(m.usage)}</div>
-            </div>
-          </div>
-        `
-        )
-        .join('')}
-    </div>
+    <span lang="de">
+      <small>${escapeHtml(hotel.name)}</small>
+      <strong>${escapeHtml(hotel.address)}</strong>
+      <small>${escapeHtml(hotel.postalCode)} ${escapeHtml(hotel.city)}</small>
+    </span>
   `;
 }
 
@@ -1092,139 +1078,107 @@ function renderInfo() {
   if (!container) return;
 
   const { airportArrival, cityPass, airportDeparture, alerts, metroLines } = TRANSPORT_GUIDE;
-  const { numbers, hotelCard, phrases } = EMERGENCY_INFO;
+  const { numbers, phrases } = EMERGENCY_INFO;
+
+  const cafeFilter = (key, label) =>
+    `<button type="button" class="filter-pill ${state.activeCafeFilter === key ? 'is-active' : ''}" data-cafe-filter="${key}" aria-pressed="${state.activeCafeFilter === key}">${label}</button>`;
+  const routeOption = (key, label) =>
+    `<button type="button" class="segmented-btn ${state.routeApp === key ? 'is-active' : ''}" data-route-app="${key}" aria-pressed="${state.routeApp === key}">${label}</button>`;
 
   container.innerHTML = `
     <h2 id="heading-info" class="visually-hidden">Informations pratiques et urgences</h2>
 
-    <article class="card">
-      <div class="wallet-top">
-        <div>
-          <h3 class="wallet-title">Carte Taxi · Hôtel</h3>
-          <p class="wallet-sub">${escapeHtml(hotelCard.name)} · ${escapeHtml(hotelCard.address)}</p>
-        </div>
-        <span class="badge badge--recommended">Plein écran</span>
-      </div>
-      <div style="margin-top:12px;">
-        <button type="button" class="btn btn--primary" style="width:100%;" id="btn-info-taxi">${ICONS.taxi}<span>Montrer l’adresse au chauffeur</span></button>
-      </div>
-    </article>
-
-    <article class="card route-pref-card">
-      <div>
-        <h3 class="wallet-title">Boutons « Itinéraire »</h3>
-        <p class="wallet-sub">Appli ouverte pour aller d’un lieu à l’autre</p>
-      </div>
-      <div class="segmented" role="group" aria-label="Appli d’itinéraire">
-        <button type="button" class="segmented-btn ${state.routeApp === 'apple' ? 'is-active' : ''}" data-route-app="apple" aria-pressed="${state.routeApp === 'apple'}">Apple Plans</button>
-        <button type="button" class="segmented-btn ${state.routeApp === 'google' ? 'is-active' : ''}" data-route-app="google" aria-pressed="${state.routeApp === 'google'}">Google Maps</button>
-      </div>
-    </article>
+    <button type="button" class="street-sign" data-open-taxi>${renderStreetSign()}</button>
+    <button type="button" class="btn btn--primary" data-open-taxi>${ICONS.taxi}<span>Montrer au chauffeur</span></button>
 
     <div class="section-head">
-      <h2 class="section-title">Vols &amp; Transferts aéroport</h2>
+      <h2 class="section-title">Aéroport</h2>
     </div>
-
-    <article class="card alert-card">
-      <div class="wallet-top">
-        <h3 class="alert-title">${ICONS.alert}<span>Mercredi 23 matin · Vol OS 151 à 07h15</span></h3>
-        <span class="badge badge--alert">Critique</span>
+    <article class="notice">
+      <h3>${ICONS.alert}<span>Vol retour mercredi 23 à 07h15</span></h3>
+      <div class="prose">
+        <p><strong>Bus VAL 1 à 04h45 ou 05h15</strong> devant l’hôtel (Wien Hbf Süd, 25–30 min, 11 €) ou Uber/Bolt vers 05h00.</p>
+        <p><strong>Ne prenez pas le CAT</strong> (5h37, trop tard) ni la S7 (travaux 2026).</p>
       </div>
-      <p class="step-desc">
-        <strong>Bus VAL 1 à 04h45 ou 05h15</strong> devant l’hôtel (Wien Hbf Süd, 25–30 min, 11 €) ou Uber/Bolt vers 05h00.
-        <strong>NE PAS prendre le CAT (5h37 trop tard)</strong> ni la S7 (travaux 2026).
-      </p>
-      <details class="accordion">
-        <summary>Détails arrivée sam. 19 &amp; départ mer. 23</summary>
-        <div class="accordion-body">
-          <p><strong>${escapeHtml(airportArrival?.title || 'Arrivée sam. 19 (OS 156 → 21h30)')} :</strong></p>
-          ${renderAirportLeg(airportArrival)}
-          <p><strong>${escapeHtml(airportDeparture?.title || 'Départ mer. 23 (OS 151 → 07h15)')} :</strong></p>
+      <details class="fold">
+        <summary><span>Détail des transferts</span>${ICONS.chevron}</summary>
+        <div class="prose">
+          <p class="history-heading">${escapeHtml(airportDeparture?.title || 'Départ mer. 23')}</p>
           ${renderAirportLeg(airportDeparture)}
-          ${alerts ? `<p><strong>Alertes 2026 :</strong></p>${renderAlertsList(alerts)}` : ''}
+          <p class="history-heading">${escapeHtml(airportArrival?.title || 'Arrivée sam. 19')}</p>
+          ${renderAirportLeg(airportArrival)}
+          ${alerts ? `<p class="history-heading">Alertes 2026</p>${renderAlertsList(alerts)}` : ''}
         </div>
       </details>
     </article>
 
     <div class="section-head">
-      <h2 class="section-title">Transports Vienne 2026</h2>
-      <span class="section-kicker">Tarifs 2026</span>
+      <h2 class="section-title">Métro et tram</h2>
     </div>
-
-    <article class="card">
-      <div class="wallet-top">
-        <div>
-          <h3 class="wallet-title">${escapeHtml(cityPass?.headline || 'Pass 7 jours WienMobil · 25,20 €')}</h3>
-          <p class="wallet-sub">Pass 48h et 72h supprimés au 1er janv. 2026</p>
-        </div>
-        <span class="badge badge--confirmed">Recommandé</span>
-      </div>
-      <details class="accordion" open>
-        <summary>Lignes clés U1 / U4 / Tram D &amp; billets</summary>
-        <div class="accordion-body">
-          ${renderCityPassDetails(cityPass)}
-          ${metroLines ? `<p><strong>Lignes utiles :</strong></p>${renderMetroLines(metroLines)}` : ''}
-        </div>
+    <div class="group">
+      ${renderMetroLines(metroLines)}
+      <details>
+        <summary class="row">
+          <span class="row-main"><strong>${escapeHtml(cityPass?.headline || 'Pass 7 jours WienMobil · 25,20 €')}</strong><span>Les pass 48h et 72h n’existent plus</span></span>
+          ${ICONS.chevron}
+        </summary>
+        <div class="fold-body prose">${renderCityPassDetails(cityPass)}</div>
       </details>
-    </article>
+    </div>
 
     <div class="section-head">
-      <h2 class="section-title">Les 9 Cafés viennois</h2>
-      <span class="section-kicker">Pause dimanche &amp; centre</span>
+      <h2 class="section-title">Cafés viennois</h2>
     </div>
-
-    <article class="card" style="margin-bottom:12px;">
-      <h3 class="wallet-title">Repères menus Café Central &amp; Plachutta</h3>
-      <p class="step-desc">
-        <strong>Café Central</strong> (rouvert 10 déc. 2026, sans résa) : Kaiserschmarrn (~13,90 € à partager), Apfelstrudel (~7,50 €), Melange (~6,20 €), Gulaschsuppe (~8,50–10,50 €).<br>
-        <strong>Plachutta</strong> (Mar 22 18h30 confirmé) : Wiener Schnitzel de veau &amp; Tafelspitz.
-      </p>
-    </article>
-
     <div class="cafe-filter-row" role="group" aria-label="Filtrer les cafés">
-      <button type="button" class="filter-pill ${state.activeCafeFilter === 'all' ? 'is-active' : ''}" data-cafe-filter="all">Les 9 cafés</button>
-      <button type="button" class="filter-pill ${state.activeCafeFilter === 'sun-20' ? 'is-active' : ''}" data-cafe-filter="sun-20">Dimanche</button>
-      <button type="button" class="filter-pill ${state.activeCafeFilter === 'no-resa' ? 'is-active' : ''}" data-cafe-filter="no-resa">Sans résa</button>
+      ${cafeFilter('all', 'Les 9 cafés')}
+      ${cafeFilter('sun-20', 'Dimanche')}
+      ${cafeFilter('no-resa', 'Sans résa')}
     </div>
-
-    <div class="cafe-card-list" id="cafes-list"></div>
-
-    <div class="section-head">
-      <h2 class="section-title">Urgences &amp; Allemand utile</h2>
-    </div>
-
-    <article class="card">
-      <h3 class="wallet-title">Numéros d’urgence (Autriche)</h3>
-      <div class="emergency-grid">
-        ${numbers
-          .map(
-            (n) => `
-            <a class="emergency-link" href="tel:${escapeHtml(n.number)}">
-              <strong>${escapeHtml(n.number)}</strong>
-              <span>${escapeHtml(n.label)}</span>
-            </a>
-          `
-          )
-          .join('')}
-      </div>
-      <details class="accordion">
-        <summary>Mots &amp; phrases utiles en allemand</summary>
-        <div class="accordion-body">
-          <div class="phrases-list">
-            ${phrases
-              .map(
-                (p) => `
-                <div class="phrase-row">
-                  <span>${escapeHtml(p.fr)}</span>
-                  <strong>${escapeHtml(p.de)}</strong>
-                </div>
-              `
-              )
-              .join('')}
-          </div>
+    <div class="group" id="cafes-list"></div>
+    <div class="group">
+      <details>
+        <summary class="row">
+          <span class="row-main"><strong>Que commander</strong><span>Café Central et Plachutta</span></span>
+          ${ICONS.chevron}
+        </summary>
+        <div class="fold-body prose">
+          <p><strong>Café Central</strong> (rouvert le 10 déc. 2026, sans résa) : Kaiserschmarrn (~13,90 € à partager), Apfelstrudel (~7,50 €), Melange (~6,20 €), Gulaschsuppe (~8,50–10,50 €).</p>
+          <p><strong>Plachutta</strong> (mardi 22 à 18h30, confirmé) : Wiener Schnitzel de veau et Tafelspitz.</p>
         </div>
       </details>
-    </article>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Urgences</h2>
+    </div>
+    <div class="emergency-grid">
+      ${numbers
+        .map(
+          (n) =>
+            `<a class="emergency-link" href="tel:${escapeHtml(n.number)}"><strong>${escapeHtml(n.number)}</strong>${escapeHtml(n.label)}</a>`
+        )
+        .join('')}
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Allemand utile</h2>
+    </div>
+    <div class="group">
+      ${phrases
+        .map(
+          (p) =>
+            `<div class="phrase-row"><strong lang="de">${escapeHtml(p.de)}</strong><span>${escapeHtml(p.fr)}</span></div>`
+        )
+        .join('')}
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Ouvrir les itinéraires dans</h2>
+    </div>
+    <div class="segmented" role="group" aria-label="Appli d’itinéraire">
+      ${routeOption('apple', 'Apple Plans')}
+      ${routeOption('google', 'Google Maps')}
+    </div>
   `;
 
   renderCafesList();
@@ -1266,36 +1220,78 @@ function showMapPlaceSheet(place) {
   state.selectedPlaceId = place.id;
 
   const isCafe = place.category === 'cafe' || CAFES.some((c) => c.id === place.id);
-  const metaParts = isCafe
-    ? [place.address, place.priceRange, place.mustTry ? `À goûter : ${place.mustTry}` : '']
-    : [place.address, place.hours, place.price];
-
   const matchingDay = findMatchingDayForPlace(place);
 
   sheetEl.innerHTML = `
+    <span class="sheet-grip" aria-hidden="true"></span>
     <div class="sheet-head">
-      <div>
-        <h3>${escapeHtml(place.name)}</h3>
-        <p class="sheet-meta">${metaParts.filter(Boolean).map(escapeHtml).join(' · ')}</p>
-      </div>
+      <h3>${escapeHtml(place.name)}</h3>
       <button type="button" class="sheet-close" id="btn-close-sheet" aria-label="Fermer la fiche">${ICONS.close}</button>
     </div>
-    ${renderHistoryAccordion(place, { compact: true })}
-    <div class="action-row ${matchingDay ? 'action-row--route' : 'action-row--1'}">
-      <a class="btn btn--sm btn--route" href="${escapeHtml(routeUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
+    <div class="prose">
+      ${renderFacts(place)}
+      ${isCafe && place.mustTry ? `<p><strong>À goûter :</strong> ${escapeHtml(place.mustTry)}</p>` : ''}
+    </div>
+    ${renderHistory(place)}
+    <div class="action-row">
+      <a class="btn btn--primary" href="${escapeHtml(routeUrl(place, isCafe ? 'walk' : 'transit'))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
       ${
         matchingDay
-          ? `<button type="button" class="btn btn--sm btn--map" data-jump-step-day="${escapeHtml(matchingDay.id)}" data-jump-place="${escapeHtml(place.id)}">Programme</button>`
+          ? `<button type="button" class="btn btn--quiet" data-jump-step-day="${escapeHtml(matchingDay.id)}" data-jump-place="${escapeHtml(place.id)}">Programme</button>`
           : ''
       }
     </div>
   `;
+  sheetEl.scrollTop = 0;
   sheetEl.hidden = false;
+  state.mapController?.setBottomInset(sheetEl.offsetHeight, place);
+}
 
-  document.getElementById('btn-close-sheet')?.addEventListener('click', () => {
-    sheetEl.hidden = true;
-    state.selectedPlaceId = null;
-  });
+function closeMapSheet() {
+  const sheetEl = document.getElementById('map-place-sheet');
+  if (sheetEl) sheetEl.hidden = true;
+  state.selectedPlaceId = null;
+  state.mapController?.setBottomInset(0);
+  state.mapController?.clearSelection();
+}
+
+/** Glisser une feuille vers le bas pour la fermer. */
+function enableSwipeToClose(sheet, close) {
+  let startY = null;
+  let delta = 0;
+
+  sheet.addEventListener(
+    'touchstart',
+    (event) => {
+      startY = sheet.scrollTop <= 0 && event.touches.length === 1 ? event.touches[0].clientY : null;
+      delta = 0;
+    },
+    { passive: true }
+  );
+  sheet.addEventListener(
+    'touchmove',
+    (event) => {
+      if (startY === null) return;
+      delta = event.touches[0].clientY - startY;
+      if (delta <= 0) {
+        sheet.style.translate = '';
+        return;
+      }
+      event.preventDefault();
+      sheet.style.transition = 'none';
+      sheet.style.translate = `0 ${delta}px`;
+    },
+    { passive: false }
+  );
+  const release = (event) => {
+    if (startY === null) return;
+    startY = null;
+    sheet.style.transition = '';
+    sheet.style.translate = '';
+    if (event.type === 'touchend' && delta > 90) close();
+  };
+  sheet.addEventListener('touchend', release);
+  sheet.addEventListener('touchcancel', release);
 }
 
 function focusPlaceOnMap(placeId) {
@@ -1305,19 +1301,20 @@ function focusPlaceOnMap(placeId) {
     const controller = ensureMapInitialized();
     if (!controller) return;
     controller.invalidateSize();
+    if (place) showMapPlaceSheet(place);
     controller.focusPlace(placeId);
     if (controller.currentFilter && controller.currentFilter !== state.activeMapFilter) {
       syncMapFilterPills(controller.currentFilter);
     }
-    if (place) showMapPlaceSheet(place);
   });
 }
 
 /* ---------------- Tab & Day Switching ---------------- */
 
-function switchTab(tabId) {
+function switchTab(tabId, { keepScroll = false } = {}) {
   const validTabs = ['overview', 'itinerary', 'map', 'info'];
   if (!validTabs.includes(tabId)) tabId = 'overview';
+  state.scrollByTab[state.activeTab] = window.scrollY;
   state.activeTab = tabId;
 
   try {
@@ -1331,6 +1328,7 @@ function switchTab(tabId) {
     if (view) view.hidden = id !== tabId;
   });
 
+  document.querySelector('.top-nav')?.style.setProperty('--tab-index', validTabs.indexOf(tabId));
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     const isActive = btn.getAttribute('data-tab') === tabId;
     btn.classList.toggle('is-active', isActive);
@@ -1341,25 +1339,66 @@ function switchTab(tabId) {
     }
   });
 
+  window.scrollTo(0, keepScroll ? state.scrollByTab[tabId] || 0 : 0);
+
   if (tabId === 'map') {
     requestAnimationFrame(() => {
       const controller = ensureMapInitialized();
       controller?.invalidateSize();
     });
-  } else {
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 }
 
 function selectItineraryDay(dayId) {
-  if (!DAYS.some((d) => d.id === dayId)) return;
+  const nextIndex = DAYS.findIndex((d) => d.id === dayId);
+  if (nextIndex < 0) return;
+  const previousIndex = DAYS.findIndex((d) => d.id === state.activeDayId);
   state.activeDayId = dayId;
   try {
     localStorage.setItem(STORAGE_KEYS.activeDay, dayId);
   } catch {
     // ignore
   }
-  renderItinerary();
+  const moved = nextIndex - previousIndex;
+  renderItinerary(state.activeTab === 'itinerary' && moved ? (moved > 0 ? 'next' : 'prev') : '');
+}
+
+/** Balayer le programme à gauche ou à droite pour changer de jour. */
+function enableDaySwipe() {
+  const view = document.getElementById('view-itinerary');
+  let start = null;
+
+  view?.addEventListener(
+    'touchstart',
+    (event) => {
+      const touch = event.touches[0];
+      // Les bords restent au geste « retour » d'iOS.
+      const fromEdge = touch.clientX < 28 || touch.clientX > window.innerWidth - 28;
+      start = event.touches.length === 1 && !fromEdge ? { x: touch.clientX, y: touch.clientY } : null;
+    },
+    { passive: true }
+  );
+  view?.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+    const target = DAYS[DAYS.findIndex((d) => d.id === state.activeDayId) + (dx < 0 ? 1 : -1)];
+    if (!target) return;
+    selectItineraryDay(target.id);
+    window.scrollTo(0, 0);
+  });
+}
+
+/** L'en-tête s'estompe en défilant ; seuls les onglets restent. */
+function enableHeaderFade() {
+  const chrome = document.querySelector('.app-top-chrome');
+  const update = () => {
+    chrome?.style.setProperty('--header-opacity', String(Math.max(0, 1 - window.scrollY / 44)));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 /* ---------------- Global Event Delegation ---------------- */
@@ -1367,7 +1406,13 @@ function selectItineraryDay(dayId) {
 function bindEvents() {
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      switchTab(btn.getAttribute('data-tab'));
+      const tab = btn.getAttribute('data-tab');
+      if (tab === state.activeTab) {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        return;
+      }
+      switchTab(tab, { keepScroll: true });
     });
   });
 
@@ -1379,6 +1424,7 @@ function bindEvents() {
     pill.addEventListener('click', () => {
       const key = pill.getAttribute('data-map-filter');
       syncMapFilterPills(key);
+      closeMapSheet();
       const controller = ensureMapInitialized();
       controller?.setFilter(key);
     });
@@ -1422,8 +1468,13 @@ function bindEvents() {
       return;
     }
 
-    if (target.closest('#btn-info-taxi')) {
+    if (target.closest('[data-open-taxi]')) {
       openDialog('dialog-taxi');
+      return;
+    }
+
+    if (target.closest('#btn-close-sheet')) {
+      closeMapSheet();
       return;
     }
 
@@ -1450,7 +1501,7 @@ function bindEvents() {
             ? dayObj?.steps.find((s) => s.id === stepId)
             : dayObj?.steps.find((s) => s.placeId === placeId);
           if (stepObj) {
-            document.getElementById(`step-${stepObj.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById(`step-${stepObj.id}`)?.scrollIntoView({ behavior: 'auto', block: 'start' });
           }
         });
       }
@@ -1481,6 +1532,7 @@ function bindEvents() {
       state.activeCafeFilter = cafeFilterBtn.getAttribute('data-cafe-filter');
       document.querySelectorAll('[data-cafe-filter]').forEach((btn) => {
         btn.classList.toggle('is-active', btn === cafeFilterBtn);
+        btn.setAttribute('aria-pressed', String(btn === cafeFilterBtn));
       });
       renderCafesList();
     }
@@ -1501,7 +1553,7 @@ function bindEvents() {
     const progressEl = document.getElementById('checklist-progress');
     if (progressEl) {
       const done = CHECKLIST_ITEMS.filter((item) => state.checklist[item.id]).length;
-      progressEl.textContent = `${done}/${CHECKLIST_ITEMS.length} prêts`;
+      progressEl.textContent = `${done} sur ${CHECKLIST_ITEMS.length}`;
     }
   });
 }
@@ -1511,24 +1563,14 @@ function hydrateTaxiDialog() {
   if (!contentEl) return;
 
   const { hotelCard } = EMERGENCY_INFO;
-  const hotel = TRIP_META.hotel;
-  const hotelPlace = getPlaceForId('hotel') || {
-    id: 'hotel',
-    name: hotel.name,
-    lat: hotel.lat,
-    lng: hotel.lng,
-  };
+  const { hotel } = TRIP_META;
 
   contentEl.innerHTML = `
-    <p class="taxi-kicker">Bitte zu dieser Adresse fahren:</p>
-    <p class="taxi-hotel-name">${escapeHtml(hotelCard.name || hotel.name)}</p>
-    <p class="taxi-hotel-address">${escapeHtml(hotel.address)}<br>${escapeHtml(hotel.postalCode)} ${escapeHtml(hotel.city)}</p>
-    <p class="taxi-station-note">${escapeHtml(hotelCard.station || hotel.walkToU1)}</p>
-    <div class="taxi-actions">
-      <button type="button" class="btn btn--secondary" data-copy="${escapeHtml(hotel.fullAddress)}" data-copy-label="Adresse copiée">
-        ${ICONS.copy}<span>Copier</span>
-      </button>
-      <a class="btn btn--primary" href="${escapeHtml(appleMapsUrl(hotelPlace, 'transit'))}" target="_blank" rel="noopener">Apple Plans</a>
+    <div class="street-sign">${renderStreetSign()}</div>
+    <p class="taxi-station-note" lang="de">${escapeHtml(hotelCard.station)}</p>
+    <div class="action-row">
+      <button type="button" class="btn btn--quiet" data-copy="${escapeHtml(hotel.fullAddress)}" data-copy-label="Adresse copiée">${ICONS.copy}<span>Copier</span></button>
+      <a class="btn btn--primary" href="${escapeHtml(routeUrl(getPlaceForId('hotel') || hotel))}" target="_blank" rel="noopener">${ICONS.route}<span>Itinéraire</span></a>
     </div>
   `;
 }
@@ -1559,6 +1601,7 @@ function setRouteApp(app) {
   renderOverview();
   renderItinerary();
   renderCafesList();
+  hydrateTaxiDialog();
   const sheetPlace = getPlaceForId(state.selectedPlaceId);
   if (sheetPlace && !document.getElementById('map-place-sheet')?.hidden) showMapPlaceSheet(sheetPlace);
   showToast(app === 'apple' ? 'Itinéraires dans Apple Plans' : 'Itinéraires dans Google Maps');
@@ -1579,6 +1622,7 @@ function startLiveClock() {
     if (syncTodayDay()) {
       renderItinerary();
       renderOverview();
+      updateHeader();
     } else {
       updateNowCard();
       applyStepHighlights();
@@ -1618,6 +1662,12 @@ function init() {
   renderItinerary();
   renderInfo();
   bindEvents();
+  updateHeader();
+  enableHeaderFade();
+  enableDaySwipe();
+  document.querySelectorAll('dialog').forEach((dialog) => enableSwipeToClose(dialog, () => dialog.close()));
+  const mapSheet = document.getElementById('map-place-sheet');
+  if (mapSheet) enableSwipeToClose(mapSheet, closeMapSheet);
   switchTab(state.activeTab);
   startLiveClock();
   registerServiceWorker();

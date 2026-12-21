@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'vienne-2026-v9';
+const CACHE_VERSION = 'vienne-2026-v10';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -10,7 +10,14 @@ const PRECACHE_URLS = [
   './js/map.js',
   './js/app.js',
   './manifest.webmanifest',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/icon-180.png'
+];
+
+// Sans Leaflet, la carte ne s'ouvre pas hors ligne : on le garde dès l'installation.
+const LEAFLET_URLS = [
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js'
 ];
 
 const CDN_HOSTS = [
@@ -22,7 +29,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => cache.addAll(PRECACHE_URLS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => caches.open(RUNTIME_CACHE))
+      .then((cache) => cache.addAll(LEAFLET_URLS).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -65,7 +74,8 @@ self.addEventListener('fetch', (event) => {
   // Same-origin local assets: network-first so GitHub/Netlify updates appear immediately, with offline cache fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
+      // no-cache : styles et scripts restent toujours de la même version
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
@@ -73,7 +83,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => (await caches.match(request)) || caches.match(request, { ignoreSearch: true }))
     );
     return;
   }
